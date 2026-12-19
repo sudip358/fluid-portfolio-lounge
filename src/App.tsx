@@ -1,3 +1,4 @@
+import { SplashCursor } from "@/components/ui/splash-cursor";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner"; // Corrected typo here
 import { ThemeProvider } from "next-themes";
@@ -10,6 +11,7 @@ function App() {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <Router>
+        {window.matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches && <SplashCursor />}
         <div className="min-h-screen flex flex-col">
           <CustomNavbar />
           <main className="flex-1">
