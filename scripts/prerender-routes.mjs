@@ -16,6 +16,13 @@ function readStudies() {
   const re = /id:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*client:\s*"[^"]*",\s*industry:\s*"([^"]+)",\s*duration:\s*"([^"]+)"/g;
   const studies = [];
   for (const m of src.matchAll(re)) studies.push({ id: m[1], title: m[2], industry: m[3], duration: m[4] });
+  // Fail the build rather than silently skip a case study whose fields moved or changed shape.
+  const expected = [...src.matchAll(/^\s*id:\s*"([^"]+)",/gm)].map((m) => m[1]);
+  const missing = expected.filter((id) => !studies.some((s) => s.id === id));
+  if (missing.length) {
+    console.error(`prerender-routes: could not read title/industry/duration for: ${missing.join(", ")}`);
+    process.exit(1);
+  }
   return studies;
 }
 
@@ -34,7 +41,9 @@ function render(base, { path, title, description, h1, body }) {
   html = setTag(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(description)}" />`);
   html = setTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
   html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
-  // The profile schema belongs to the home page only.
+  // Profile type, profile tags and profile schema belong to the home page only.
+  html = html.replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="website" />`);
+  html = html.replace(/\s*<meta property="profile:[^"]+"[^>]*>/g, "");
   html = html.replace(/\s*<script id="profile-jsonld"[\s\S]*?<\/script>/, "");
   // Swap the home page's plain HTML copy for this route's own heading and links.
   const main = `<main style="max-width:720px;margin:0 auto;padding:96px 24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6">
@@ -50,8 +59,8 @@ function render(base, { path, title, description, h1, body }) {
 const base = readFileSync(join(dist, "index.html"), "utf8");
 const studies = readStudies();
 if (studies.length === 0) {
-  console.warn("prerender-routes: no case studies found, skipping");
-  process.exit(0);
+  console.error("prerender-routes: no case studies found in " + caseStudySource);
+  process.exit(1);
 }
 
 const list = `<ul>\n${studies.map((s) => `          <li><a href="/case-study/${s.id}">${esc(s.title)}</a></li>`).join("\n")}\n        </ul>`;

@@ -65,6 +65,7 @@ export function SeoHead() {
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
     setMeta("name", "robots", robots);
+    setMeta("property", "og:type", pathname === "/" ? "profile" : "website");
     setCanonical(url);
 
     // The profile schema describes the home page only, so switch it off on other routes.
