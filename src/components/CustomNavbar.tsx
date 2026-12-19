@@ -12,30 +12,32 @@ export function CustomNavbar() {
   const isHomePage = location.pathname === "/";
   
   const sections = [
-    { href: '#skills', label: 'Expertise' },
+    { href: '#why', label: 'Why me' },
+    { href: '#plan', label: '90 days' },
     { href: '#lab', label: 'AI Lab' },
+    { href: '#architecture', label: 'Stack' },
+    { href: '#skills', label: 'Expertise' },
     { href: '#products', label: 'Products' },
-    { href: '#projects', label: 'Case Studies' },
+    { href: '#projects', label: 'Case studies' },
     { href: '#experience', label: 'Experience' },
-    { href: '#contact', label: 'Contact' }
   ];
   
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container px-3 md:px-7 flex h-16 items-center justify-between">
         <div className="flex gap-6 md:gap-10">
           <Link to="/" className="flex items-center space-x-2 font-bold">
             <span>Sudip Kumar</span>
           </Link>
           
-          <nav className="hidden md:flex gap-6">
+          <nav className="hidden xl:flex gap-5 items-center">
             {sections.map((section) => (
               <HashLink
                 key={section.href}
                 to={isHomePage ? section.href : `/${section.href}`}
-                className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+                className="inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
                 smooth={isHomePage}
               >
                 {section.label}
@@ -45,12 +47,13 @@ export function CustomNavbar() {
         </div>
         
         <div className="flex items-center gap-2">
+          <HashLink className="hire-button" to="/#contact" onClick={()=>setIsMenuOpen(false)}>Hire me</HashLink>
           <ThemeToggle />
           <Button
             variant="ghost"
-            className="md:hidden"
+            className="xl:hidden"
             onClick={toggleMenu}
-            aria-label="Toggle Menu"
+            aria-label="Toggle Menu" aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? (
               <X className="h-6 w-6" />
@@ -63,13 +66,13 @@ export function CustomNavbar() {
       
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-background border-b">
-          <nav className="container py-4 flex flex-col space-y-4">
+        <div className="xl:hidden bg-background border-b">
+          <nav className="container py-2 flex flex-col max-h-[70vh] overflow-y-auto">
             {sections.map((section) => (
               <HashLink
                 key={section.href}
                 to={isHomePage ? section.href : `/${section.href}`}
-                className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+                className="inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
                 onClick={() => setIsMenuOpen(false)}
                 smooth={isHomePage}
               >

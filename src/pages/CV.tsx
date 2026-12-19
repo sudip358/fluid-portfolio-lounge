@@ -1,3 +1,4 @@
+import { CareerTimeline } from "@/components/CareerTimeline";
 import { Growth } from "@/components/Growth";
 import { PageTransition } from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Download, Mail, Phone, MapPin, Linkedin, Send, ArrowRight, ExternalLink, Github } from "lucide-react"; // Ignoring errors for this import as requested
 import React, { useState, useRef } from "react"; // Import useState and useRef
-import Autoplay from "embla-carousel-autoplay";
+
 import {
   Carousel,
   CarouselContent,
@@ -136,11 +137,6 @@ const CV = () => {
       });
   };
 
-  // Initialize Autoplay plugin
-  const plugin = React.useRef(
-    Autoplay({ delay: 1500, stopOnInteraction: true })
-  );
-
   // Define projects data locally
   const projects = [
     {
@@ -224,10 +220,7 @@ const CV = () => {
 
             {/* Replaced grid with Carousel */}
             <Carousel
-              plugins={[plugin.current]}
               className="w-full"
-              onMouseEnter={plugin.current.stop}
-              onMouseLeave={plugin.current.reset}
               opts={{
                 align: "start",
                 loop: true, // Enable looping
@@ -244,122 +237,14 @@ const CV = () => {
                 ))}
               </CarouselContent>
               {/* Added Previous/Next buttons, hidden on small screens */}
-              <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
-              <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
+              <CarouselPrevious className="absolute left-[-18px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
+              <CarouselNext className="absolute right-[-18px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
             </Carousel>
           </div>
         </div>
       </section>
 
-      {/* Experience Section */}
-      <section id="experience">
-        <div className="container max-w-5xl mx-auto px-6 py-24">
-          <div className="space-y-12">
-            <div className="space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Work Experience</h2>
-              <p className="text-xl text-muted-foreground max-w-2xl">
-                I started in search in 2013. Today I lead teams and build automated marketing workflows.
-              </p>
-            </div>
-
-            <div className="space-y-8">
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">Team Lead</h3>
-                  <p className="text-sm text-muted-foreground">10/2023 - Current</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Confidential, United States</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Led a cross-functional SEO team, managing writers, developers, and SEO specialists</li>
-                  <li>• Managed SEO automation & reporting, leveraging tools like Google Analytics, Ahrefs, SEMrush</li>
-                  <li>• Executed PR link-building campaigns, securing high-authority backlinks from top-tier publications</li>
-                </ul>
-              </div>
-              
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">SEO Head</h3>
-                  <p className="text-sm text-muted-foreground">07/2022 - 10/2023</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Gyalabs.com, Hong Kong</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Conducted comprehensive technical SEO audits for essential oil websites</li>
-                  <li>• Collaborated with cross-functional teams to integrate SEO best practices</li>
-                </ul>
-              </div>
-              
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">SEO Lead</h3>
-                  <p className="text-sm text-muted-foreground">05/2020 - 07/2022</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Aphex Media, Malta</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Worked in Casino, Mental Health, Adult niches, deploying PBN and Rank Tracker systems</li>
-                  <li>• Optimized website content and meta tags, resulting in a 25% increase in organic traffic</li>
-                  <li>• Implemented technical SEO improvements, resulting in a 15% increase in website performance</li>
-                </ul>
-              </div>
-              
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">SEO Head</h3>
-                  <p className="text-sm text-muted-foreground">01/2018 - 05/2020</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Latched INC, Canada</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Worked in CBD and drug niches, leading a team of SEO specialists</li>
-                  <li>• Increased organic traffic by 30% through effective roadmap implementation</li>
-                  <li>• Improved technical SEO across all company websites, resulting in 20% better performance</li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">Senior SEO Manager</h3>
-                  <p className="text-sm text-muted-foreground">12/2016 - 12/2017 · 1 yr 1 mo</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Pearl Like Technology, India</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Implemented on-page and off-page SEO strategies, resulting in a 25% increase in organic search traffic</li>
-                  <li>• Conducted keyword research, competitor analysis, and website audits to identify optimization opportunities</li>
-                  <li>• Optimized website content, meta tags, and headings for improved organic visibility and user experience</li>
-                  <li>• Monitored and reported on key SEO metrics, providing regular performance updates to clients</li>
-                  <li>• Collaborated with development teams to implement technical SEO recommendations</li>
-                  <li>• Executed link-building campaigns to enhance website authority and increase organic rankings</li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">Jr Search Engine Optimization Expert</h3>
-                  <p className="text-sm text-muted-foreground">02/2015 - 12/2016 · 1 yr 11 mos</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Pearl Like Technology, Indore, Madhya Pradesh, India</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Specialized in outreach services, healthcare, e-commerce, and backlink building</li>
-                  <li>• Assisted in keyword research and on-page optimization for various client websites</li>
-                  <li>• Contributed to content optimization strategies to improve search engine rankings</li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl">
-                <div className="flex flex-wrap justify-between mb-2">
-                  <h3 className="font-medium">Assistant Search Engine Optimization Manager</h3>
-                  <p className="text-sm text-muted-foreground">08/2013 - 01/2015 · 1 yr 6 mos</p>
-                </div>
-                <p className="text-sm text-muted-foreground mb-2">Ebuzznet, India</p>
-                <ul className="space-y-1 text-sm">
-                  <li>• Conducted keyword research to guide content teams</li>
-                  <li>• Prepared content briefs and coached content teams on creating SEO-optimized content</li>
-                  <li>• Kept pace with SEO, search engine, social media, and internet marketing industry trends</li>
-                  <li>• Gained expertise in XML Sitemaps and technical SEO fundamentals</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CareerTimeline />
 
       {/* Education Section */}
       <section id="education">
@@ -401,23 +286,28 @@ const CV = () => {
 
       {/* Contact Section */}
       <section id="contact">
-        <div className="container max-w-5xl px-6 py-24">
+        <div className="container max-w-5xl mx-auto px-6 py-20">
           <div className="flex flex-col space-y-6">
             <div className="text-center mb-10">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Get in Touch</h2>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Let’s talk about your team</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Hiring for a growth role or looking to automate a marketing workflow? Tell me what you’re working on.
+                Hiring for growth marketing or AI automation? Send the role, the challenge and a couple of times that work for an interview.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="col-span-1">
+            <div className="hire-links">
+              <a href="mailto:sudipkumar211@gmail.com?subject=Interview%20invitation"><Mail size={17}/>Invite me to interview</a>
+              <a href="/Sudiip-Kumr-Resume.pdf" download><Download size={17}/>Download CV</a>
+              <a href="https://github.com/sudip358"><Github size={17}/>GitHub</a>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,1fr)_2fr] gap-8">
+              <div className="min-w-0">
                 <div className="space-y-6">
                   <Card className="p-6">
                     <div className="flex flex-col space-y-4">
                       <div className="flex items-center space-x-3">
                         <Mail className="h-5 w-5 text-primary" />
-                        <p>sudipkumar211@gmail.com</p>
+                        <a href="mailto:sudipkumar211@gmail.com" className="break-all hover:underline">sudipkumar211@gmail.com</a>
                       </div>
                       <div className="flex items-center space-x-3">
                         <Phone className="h-5 w-5 text-primary" />
@@ -425,18 +315,18 @@ const CV = () => {
                       </div>
                       <div className="flex items-center space-x-3">
                         <MapPin className="h-5 w-5 text-primary" />
-                        <p>Mumbai, India</p>
+                        <p>India · IST (UTC+5:30)</p>
                       </div>
                       <div className="flex items-center space-x-3">
                         <Linkedin className="h-5 w-5 text-primary" />
-                        <a href="https://www.linkedin.com/in/sudiip-kumr/" className="hover:underline">linkedin.com/in/sudiip-kumr</a>
+                        <a href="https://www.linkedin.com/in/sudiip-kumr/" className="hover:underline">Connect on LinkedIn</a>
                       </div>
                     </div>
                   </Card>
                 </div>
               </div>
 
-              <div className="col-span-2">
+              <div className="min-w-0">
                 <Card className="p-6">
                   <form ref={form} onSubmit={sendEmail} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -451,7 +341,7 @@ const CV = () => {
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="subject" className="text-sm font-medium">Subject</label>
-                      <Input id="subject" name="subject" placeholder="How can I help you?" value={subject} onChange={(e) => setSubject(e.target.value)} required />
+                      <Input id="subject" name="subject" placeholder="Role or project" value={subject} onChange={(e) => setSubject(e.target.value)} required />
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="message" className="text-sm font-medium">Message</label>
