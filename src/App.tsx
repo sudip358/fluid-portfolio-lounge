@@ -38,6 +38,9 @@ function App() {
                 <a href="https://www.linkedin.com/in/sudiip-kumr/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   LinkedIn
                 </a>
+                <a href="https://github.com/sudip358" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  GitHub
+                </a>
                 <a href="mailto:sudipkumar211@gmail.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Email
                 </a>
