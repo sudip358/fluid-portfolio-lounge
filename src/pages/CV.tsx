@@ -1,3 +1,4 @@
+import { Growth } from "@/components/Growth";
 import { PageTransition } from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -209,101 +210,43 @@ const CV = () => {
 
   return (
     <PageTransition>
-      {/* Hero Section */}
-      <section id="top" className="relative min-h-[90vh] w-full flex flex-col items-center justify-center px-6 py-24 md:py-32">
-        <div className="container max-w-5xl z-10">
-          <div className="flex flex-col items-center text-center space-y-6">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter animate-enter">
-              Sudip Kumar
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto animate-enter" style={{ animationDelay: "0.1s" }}>
-              SEO Specialist with 12+ years of experience in developing and implementing successful search strategies for businesses worldwide.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 mt-8 animate-enter" style={{ animationDelay: "0.2s" }}>
-              <Button asChild size="lg" className="rounded-full px-6">
-                <a href="#contact">Get in Touch</a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full group px-6">
-                <a href="/Sudiip-Kumr-Resume.pdf" className="flex items-center gap-2">
-                  Download CV 
-                  <Download className="h-4 w-4 transition-transform group-hover:translate-y-1" />
-                </a>
-              </Button>
-            </div>
-          </div>
-          
-          <div className="mt-24 md:mt-32 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-enter" style={{ animationDelay: "0.3s" }}>
-            <div className="neo-blur p-6 rounded-xl">
-              <h3 className="text-lg font-medium mb-2">SEO Expertise</h3>
-              <p className="text-muted-foreground">Comprehensive strategies covering technical SEO, content optimization, and link building.</p>
-            </div>
-            
-            <div className="neo-blur p-6 rounded-xl">
-              <h3 className="text-lg font-medium mb-2">Global Experience</h3>
-              <p className="text-muted-foreground">Worked with clients across the US, Canada, Malta, Hong Kong, and India.</p>
-            </div>
-            
-            <div className="neo-blur p-6 rounded-xl">
-              <h3 className="text-lg font-medium mb-2">Industry Knowledge</h3>
-              <p className="text-muted-foreground">Specialized in e-commerce, casino, health, CBD, and mental health niches.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="bg-secondary/30">
-        <div className="container max-w-5xl mx-auto px-6 py-24">
+      <Growth />
+      {/* Projects Section */}
+      <section id="projects" className="bg-secondary/30">
+        <div className="container max-w-6xl mx-auto px-6 py-24">
           <div className="space-y-12">
             <div className="space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">About Me</h2>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">SEO case studies</h2>
               <p className="text-xl text-muted-foreground max-w-2xl">
-                A seasoned SEO professional with over 12 years of experience in helping businesses achieve their digital marketing goals.
+                <a href="/projects" className="underline">Explore all nine case studies →</a>
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              <div className="md:col-span-2 space-y-6">
-                <div className="space-y-4">
-                  <h3 className="text-2xl font-semibold">My Journey</h3>
-                  <p className="text-muted-foreground">
-                    I started my SEO career in 2013 at Ebuzznet in India, where I learned the foundations of keyword research and optimization. Over the years, I've worked with companies across the globe, including PearlLike Technology, Latched INC, Aphex Media, Gyalabs, and a confidential US company, progressively taking on more responsibility and leadership roles.
-                  </p>
-                  <p className="text-muted-foreground">
-                    My experience spans multiple industries and niches, from e-commerce and health essentials to CBD products, casino, and mental health websites. This diverse background has equipped me with a versatile skill set and the ability to adapt SEO strategies to different business contexts.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div className="neo-blur p-6 rounded-xl space-y-4">
-                  <h3 className="text-xl font-semibold">Industries</h3>
-                  <ul className="space-y-2">
-                    <li className="flex items-center">
-                      <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                      <span>E-commerce</span>
-                    </li>
-                    <li className="flex items-center">
-                      <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                      <span>Health & Wellness</span>
-                    </li>
-                    <li className="flex items-center">
-                      <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                      <span>CBD & Cannabis</span>
-                    </li>
-                    <li className="flex items-center">
-                      <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                      <span>Casino & Gaming</span>
-                    </li>
-                    <li className="flex items-center">
-                      <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                      <span>Mental Health</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+            {/* Replaced grid with Carousel */}
+            <Carousel
+              plugins={[plugin.current]}
+              className="w-full"
+              onMouseEnter={plugin.current.stop}
+              onMouseLeave={plugin.current.reset}
+              opts={{
+                align: "start",
+                loop: true, // Enable looping
+              }}
+            >
+              <CarouselContent className="-ml-4">
+                {projects.map((project, index) => (
+                  // Added responsive basis classes and padding
+                  <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1 h-full"> {/* Added h-full for consistent item height */}
+                      <ProjectCard {...project} />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              {/* Added Previous/Next buttons, hidden on small screens */}
+              <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
+              <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
+            </Carousel>
           </div>
         </div>
       </section>
@@ -315,7 +258,7 @@ const CV = () => {
             <div className="space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Work Experience</h2>
               <p className="text-xl text-muted-foreground max-w-2xl">
-                Over 12 years of progressive experience in SEO strategy and implementation across global companies.
+                I started in search in 2013. Today I lead teams and build automated marketing workflows.
               </p>
             </div>
 
@@ -418,154 +361,6 @@ const CV = () => {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="bg-secondary/30">
-        <div className="container max-w-5xl mx-auto px-6 py-24">
-          <div className="space-y-12">
-            <div className="space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Skills & Expertise</h2>
-              <p className="text-xl text-muted-foreground max-w-2xl">
-                Specialized skills developed over 12 years in the SEO industry.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              <div className="neo-blur p-6 rounded-xl space-y-4">
-                <h3 className="text-xl font-semibold">Technical SEO</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Site Architecture</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Schema Markup</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Page Speed Optimization</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Mobile Optimization</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl space-y-4">
-                <h3 className="text-xl font-semibold">Content Optimization</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Keyword Research</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Content Strategy</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>On-Page Optimization</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Content Gap Analysis</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl space-y-4">
-                <h3 className="text-xl font-semibold">Link Building</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>PR Outreach</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Guest Posting</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Backlink Analysis</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Competitor Link Research</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl space-y-4">
-                <h3 className="text-xl font-semibold">Tools & Software</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Google Analytics</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>SEMrush</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Ahrefs</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Moz</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl space-y-4">
-                <h3 className="text-xl font-semibold">Strategy</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>SEO Auditing</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Competitor Analysis</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>ROI Tracking</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>KPI Development</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="neo-blur p-6 rounded-xl space-y-4">
-                <h3 className="text-xl font-semibold">Leadership</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Team Management</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Project Planning</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Client Communication</span>
-                  </li>
-                  <li className="flex items-center">
-                    <span className="w-2 h-2 bg-primary rounded-full mr-2"></span>
-                    <span>Training & Development</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Education Section */}
       <section id="education">
         <div className="container max-w-5xl mx-auto px-6 py-24">
@@ -604,46 +399,6 @@ const CV = () => {
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="bg-secondary/30">
-        <div className="container max-w-6xl mx-auto px-6 py-24">
-          <div className="space-y-12">
-            <div className="space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">My Projects</h2>
-              <p className="text-xl text-muted-foreground max-w-2xl">
-                A showcase of my SEO work with companies across various industries.
-              </p>
-            </div>
-
-            {/* Replaced grid with Carousel */}
-            <Carousel
-              plugins={[plugin.current]}
-              className="w-full"
-              onMouseEnter={plugin.current.stop}
-              onMouseLeave={plugin.current.reset}
-              opts={{
-                align: "start",
-                loop: true, // Enable looping
-              }}
-            >
-              <CarouselContent className="-ml-4">
-                {projects.map((project, index) => (
-                  // Added responsive basis classes and padding
-                  <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
-                    <div className="p-1 h-full"> {/* Added h-full for consistent item height */}
-                      <ProjectCard {...project} />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              {/* Added Previous/Next buttons, hidden on small screens */}
-              <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
-              <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
-            </Carousel>
-          </div>
-        </div>
-      </section>
-
       {/* Contact Section */}
       <section id="contact">
         <div className="container max-w-5xl px-6 py-24">
@@ -651,7 +406,7 @@ const CV = () => {
             <div className="text-center mb-10">
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Get in Touch</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Have a project in mind or want to discuss SEO strategies? Feel free to reach out.
+                Hiring for a growth role or looking to automate a marketing workflow? Tell me what you’re working on.
               </p>
             </div>
 

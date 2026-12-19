@@ -1,8 +1,8 @@
+import { SplashCursor } from "@/components/ui/splash-cursor";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner"; // Corrected typo here
 import { ThemeProvider } from "next-themes";
 import { CustomNavbar } from "@/components/CustomNavbar";
-import { SplashCursor } from "@/components/ui/splash-cursor";
 import CV from "@/pages/CV";
 import Projects from "@/pages/Projects";
 import CaseStudy from "@/pages/CaseStudy";
@@ -13,7 +13,7 @@ function App() {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <Router>
         <SeoHead />
-        <SplashCursor />
+        {window.matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches && <SplashCursor />}
         <div className="min-h-screen flex flex-col">
           <CustomNavbar />
           <main className="flex-1">

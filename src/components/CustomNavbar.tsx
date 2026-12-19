@@ -12,11 +12,11 @@ export function CustomNavbar() {
   const isHomePage = location.pathname === "/";
   
   const sections = [
-    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Expertise' },
+    { href: '#lab', label: 'AI Lab' },
+    { href: '#products', label: 'Products' },
+    { href: '#projects', label: 'Case Studies' },
     { href: '#experience', label: 'Experience' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#education', label: 'Education' },
-    { href: '#projects', label: 'Projects' },
     { href: '#contact', label: 'Contact' }
   ];
   

@@ -3,9 +3,9 @@ import { useLocation } from "react-router-dom";
 import { caseStudies } from "@/pages/CaseStudy";
 
 const SITE_URL = "https://sudipkumr.pages.dev";
-const DEFAULT_TITLE = "Sudip Kumar | SEO Team Lead, E-commerce & Technical SEO";
+const DEFAULT_TITLE = "Sudip Kumar | Growth Marketing & AI Automation";
 const DEFAULT_DESCRIPTION =
-  "Sudip Kumar is an SEO team lead with 12+ years in e-commerce, Shopify and technical SEO, working with businesses in the US, Canada, Malta, Hong Kong and India.";
+  "Explore Sudip Kumar’s work in AI agents, email outreach, lifecycle marketing, conversion optimization, organic growth and software products.";
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -46,7 +46,7 @@ export function SeoHead() {
       const study = caseStudies[id];
       if (study) {
         title = `${study.title} Case Study | Sudip Kumar`;
-        description = `${study.title} case study (${study.industry}, ${study.duration}) by Sudip Kumar, SEO team lead.`;
+        description = `${study.title} case study (${study.industry}, ${study.duration}) by Sudip Kumar.`;
         path = `/case-study/${id}`;
       } else {
         // Unknown case study: the page shows "not found", so keep it out of the index.

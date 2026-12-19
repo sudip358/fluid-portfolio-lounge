@@ -50,7 +50,7 @@ function render(base, { path, title, description, h1, body }) {
         <h1>${esc(h1)}</h1>
         <p>${esc(description)}</p>
         ${body}
-        <p><a href="/">Sudip Kumar, SEO Team Lead</a> · <a href="/projects">All projects</a></p>
+        <p><a href="/">Sudip Kumar, growth marketing and AI automation</a> · <a href="/projects">All projects</a></p>
       </main>`;
   html = html.replace(/<main style=[\s\S]*?<\/main>/, main);
   return html;
@@ -82,7 +82,7 @@ for (const s of studies) {
     render(base, {
       path: `/case-study/${s.id}`,
       title: `${s.title} Case Study | Sudip Kumar`,
-      description: `${s.title} case study (${s.industry}, ${s.duration}) by Sudip Kumar, SEO team lead.`,
+      description: `${s.title} case study (${s.industry}, ${s.duration}) by Sudip Kumar.`,
       h1: s.title,
       body: "",
     })
