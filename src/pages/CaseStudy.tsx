@@ -56,8 +56,6 @@ interface CaseStudy {
     position: string;
     company: string;
   };
-  imageUrl: string;
-  screenshots: string[];
 }
 
 // Case study data
@@ -127,12 +125,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Marketing Director",
       company: "FinTech Startup"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=PR+Link+Building+Campaign",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=SERP:+personal+budget+app+-+Position+1+(Domain+Blurred)",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=SERP:+fintech+budgeting+tools+-+Position+1+(Domain+Blurred)",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=SERP:+expense+tracking+software+-+Position+2+(Domain+Blurred)"
-    ]
+
   },
   "e-commerce-seo": {
     id: "e-commerce-seo",
@@ -198,12 +191,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "E-commerce Director",
       company: "Health Essentials"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=E-commerce+SEO+Optimization",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Keyword+Ranking+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Keyword+Ranking+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Keyword+Ranking+Screenshot+3"
-    ]
+
   },
   "casino-ranking": {
     id: "casino-ranking",
@@ -269,12 +257,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Head of Digital Marketing",
       company: "Vegas Online Gaming"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=Casino+Site+Ranking+System",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Keyword+Ranking+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Keyword+Ranking+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Keyword+Ranking+Screenshot+3"
-    ]
+
   },
   "cbd-platform": {
     id: "cbd-platform",
@@ -340,12 +323,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Founder & CEO",
       company: "Nature's Remedy"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=CBD+Product+Platform",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=CBD+Keyword+Ranking+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=CBD+Keyword+Ranking+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=CBD+Keyword+Ranking+Screenshot+3"
-    ]
+
   },
   "essential-oils": {
     id: "essential-oils",
@@ -411,12 +389,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Co-Founder",
       company: "Aromatherapy Essentials"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=Essential+Oils+Website",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Essential+Oils+Ranking+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Essential+Oils+Ranking+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Essential+Oils+Ranking+Screenshot+3"
-    ]
+
   },
   "mental-health": {
     id: "mental-health",
@@ -482,12 +455,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Clinical Director",
       company: "Mind Wellness Center"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=Mental+Health+Platform",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Mental+Health+Ranking+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Mental+Health+Ranking+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Mental+Health+Ranking+Screenshot+3"
-    ]
+
   },
   "programmatic-seo": {
     id: "programmatic-seo",
@@ -553,12 +521,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "CEO",
       company: "Global Travel Directory"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=Programmatic+SEO+Case+Study",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Programmatic+SEO+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Programmatic+SEO+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Programmatic+SEO+Screenshot+3"
-    ]
+
   },
   "shopify-seo": {
     id: "shopify-seo",
@@ -624,12 +587,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Founder",
       company: "Urban Botanicals"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=Shopify+SEO+Case+Study",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Shopify+SEO+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Shopify+SEO+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=Shopify+SEO+Screenshot+3"
-    ]
+
   },
   "b2b-seo": {
     id: "b2b-seo",
@@ -695,12 +653,7 @@ const caseStudies: Record<string, CaseStudy> = {
       position: "Chief Marketing Officer",
       company: "TechSolutions Enterprise"
     },
-    imageUrl: "https://placehold.co/1200x600/f5f5f5/cccccc?text=B2B+SEO+Case+Study",
-    screenshots: [
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=B2B+SEO+Screenshot+1",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=B2B+SEO+Screenshot+2",
-      "https://placehold.co/800x600/f5f5f5/cccccc?text=B2B+SEO+Screenshot+3"
-    ]
+
   }
 };
 
@@ -1075,68 +1028,39 @@ const CaseStudy = () => {
         </div>
       </section>
 
-      {/* Screenshots Section */}
-      <section className="bg-secondary/30">
-        <div className="container max-w-5xl mx-auto px-6 py-24">
-          <h2 className="text-3xl font-bold tracking-tight mb-12">SERP Screenshots</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {caseStudy.screenshots.map((screenshot, index) => {
-              const keywordData = caseStudy.keywords[index] || caseStudy.keywords[0];
-              
-              return (
-                <div key={index} className="neo-blur rounded-xl overflow-hidden">
-                  <img
-                    src={screenshot}
-                    alt={`SERP Screenshot ${index + 1}`}
-                    className="w-full h-auto"
-                  />
-                  <div className="p-4 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <p className="font-medium text-primary">Position {keywordData.currentPosition}</p>
-                      <p className="text-sm bg-primary/10 text-primary px-2 py-1 rounded-full">
-                        {keywordData.initialPosition !== "Not ranking"
-                          ? `Improved from position ${keywordData.initialPosition}`
-                          : "New Ranking"}
-                      </p>
-                    </div>
-                    <p className="text-base font-medium">
-                      Keyword: "{keywordData.keyword}"
-                    </p>
-                    <p className="text-xs text-muted-foreground italic">
-                      Note: Domain name has been blurred for client confidentiality
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-            {/* Additional images added based on feedback */}
-            {caseStudy.screenshots.length < caseStudy.keywords.length && caseStudy.keywords.slice(caseStudy.screenshots.length).map((keyword, index) => (
-              <div key={`additional-${index}`} className="neo-blur rounded-xl overflow-hidden mt-8">
-                <img
-                  src={`https://placehold.co/800x600/f5f5f5/cccccc?text=SERP:+${keyword.keyword.replace(/\s+/g, '+')}+-Position+${keyword.currentPosition}+(Domain+Blurred)`}
-                  alt={`Additional SERP Screenshot ${index + caseStudy.screenshots.length + 1}`}
-                  className="w-full h-auto"
-                />
-                <div className="p-4 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <p className="font-medium text-primary">Position {keyword.currentPosition}</p>
-                    <p className="text-sm bg-primary/10 text-primary px-2 py-1 rounded-full">
-                      {keyword.initialPosition !== "Not ranking"
-                        ? `Improved from position ${keyword.initialPosition}`
-                        : "New Ranking"}
-                    </p>
-                  </div>
-                  <p className="text-base font-medium">
-                    Keyword: "{keyword.keyword}"
-                  </p>
-                  <p className="text-xs text-muted-foreground italic">
-                    Note: Domain name has been blurred for client confidentiality
-                  </p>
-                </div>
+      <section className="bg-secondary/30" aria-labelledby="report-title">
+        <div className="container max-w-5xl mx-auto px-6 py-16">
+          <h2 id="report-title" className="text-3xl font-bold tracking-tight">Search performance</h2>
+          <p className="mt-3 mb-7 text-muted-foreground">{caseStudy.title} · {caseStudy.duration}</p>
+          <div className="grid gap-5 lg:grid-cols-2 items-center">
+            <img className="w-full rounded-xl" width="640" height="400"
+              src={`/reports/${caseStudy.id}.svg`}
+              alt={`Organic traffic up ${caseStudy.businessImpact.organicTrafficIncrease}, leads up ${caseStudy.businessImpact.organicLeadIncrease}, acquisition cost down ${caseStudy.businessImpact.costPerAcquisitionDecrease}`} />
+            <figure className="rounded-xl border bg-background p-5">
+              <figcaption className="font-semibold text-lg">Keywords in top positions</figcaption>
+              <p className="text-sm text-muted-foreground">Out of {caseStudy.keywords.length} featured keywords</p>
+              <div className="flex gap-5 text-sm my-4">
+                <span><span className="inline-block w-3 h-3 rounded-sm bg-slate-400 mr-2"/>Start</span>
+                <span><span className="inline-block w-3 h-3 rounded-sm bg-teal-600 mr-2"/>End</span>
               </div>
-            ))}
+              {[1, 3, 10].map(limit => {
+                const start = caseStudy.keywords.filter(k => typeof k.initialPosition === 'number' && k.initialPosition <= limit).length;
+                const end = caseStudy.keywords.filter(k => k.currentPosition <= limit).length;
+                return <div key={limit} className="flex items-center gap-3 mt-3 text-sm">
+                  <span className="w-14 shrink-0">{limit === 1 ? '#1' : `Top ${limit}`}</span>
+                  <div className="flex-1">
+                    {[start, end].map((count, i) => <div key={i} className="flex items-center gap-2">
+                      <div className="flex-1 rounded bg-secondary h-2 overflow-hidden">
+                        <div className={i ? 'h-full bg-teal-600' : 'h-full bg-slate-400'} style={{width: `${100 * count / caseStudy.keywords.length}%`}} />
+                      </div>
+                      <span className="w-5 text-right tabular-nums"><span className="sr-only">{i ? 'End' : 'Start'}: </span>{count}</span>
+                    </div>)}
+                  </div>
+                </div>;
+              })}
+            </figure>
           </div>
+          <p className="mt-4 text-sm text-muted-foreground">Charts summarize the figures reported in this case study, not original analytics screenshots. The traffic index sets starting traffic to 100.</p>
         </div>
       </section>
 

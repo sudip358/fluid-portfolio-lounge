@@ -30,7 +30,7 @@ const ProjectCard = ({
   title,
   description,
   tags,
-  imageUrl = "https://placehold.co/600x400/f5f5f5/cccccc",
+  imageUrl,
   liveUrl = "#",
   githubUrl = "#",
   caseStudyUrl = "#"
@@ -38,11 +38,11 @@ const ProjectCard = ({
   return (
     // Added h-full for consistent height within carousel item
     <div className="neo-blur rounded-xl overflow-hidden transition-all duration-300 hover-scale h-full flex flex-col">
-      <div className="h-48 md:h-56 overflow-hidden">
+      <div className="aspect-[8/5] shrink-0 overflow-hidden">
         <img
           src={imageUrl}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          alt={`${title}: organic traffic, leads and cost per acquisition summary`}
+          className="w-full h-full object-contain"
         />
       </div>
       {/* Added flex-grow to push buttons to the bottom */}
@@ -146,63 +146,63 @@ const CV = () => {
       title: "E-commerce SEO Optimization",
       description: "Complete SEO strategy and implementation for a health essentials e-commerce platform.",
       tags: ["SEO", "E-commerce", "Content Strategy"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=E-commerce+SEO",
+      imageUrl: "/reports/e-commerce-seo.svg",
       caseStudyUrl: "/case-study/e-commerce-seo"
     },
     {
       title: "Casino Site Ranking System",
       description: "Developed a comprehensive ranking system and link building strategy for a gaming platform.",
       tags: ["SEO", "Casino", "Link Building"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=Casino+SEO",
+      imageUrl: "/reports/casino-ranking.svg",
       caseStudyUrl: "/case-study/casino-ranking"
     },
     {
       title: "CBD Product Platform",
       description: "Technical SEO and content optimization for a CBD product company.",
       tags: ["SEO", "CBD", "Technical SEO"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=CBD+SEO",
+      imageUrl: "/reports/cbd-platform.svg",
       caseStudyUrl: "/case-study/cbd-platform"
     },
     {
       title: "Essential Oils Website",
       description: "Complete SEO audit and strategy implementation for an essential oils company.",
       tags: ["SEO", "Health", "Content Marketing"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=Essential+Oils",
+      imageUrl: "/reports/essential-oils.svg",
       caseStudyUrl: "/case-study/essential-oils"
     },
     {
       title: "Mental Health Platform",
       description: "SEO and content strategy for a mental health resources website.",
       tags: ["SEO", "Mental Health", "Content"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=Mental+Health",
+      imageUrl: "/reports/mental-health.svg",
       caseStudyUrl: "/case-study/mental-health"
     },
     {
       title: "PR Link Building Campaign",
       description: "Executed PR link-building campaigns, securing high-authority backlinks from publications.",
       tags: ["SEO", "PR", "Link Building"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=PR+Links",
+      imageUrl: "/reports/pr-link-building.svg",
       caseStudyUrl: "/case-study/pr-link-building"
     },
     {
       title: "Programmatic SEO",
       description: "Leveraging automation and data to scale SEO efforts across large websites.",
       tags: ["SEO", "Programmatic", "Automation"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=Programmatic+SEO",
+      imageUrl: "/reports/programmatic-seo.svg",
       caseStudyUrl: "/case-study/programmatic-seo"
     },
     {
       title: "Shopify SEO",
       description: "Optimizing Shopify stores for search engines to drive organic traffic and sales.",
       tags: ["SEO", "Shopify", "E-commerce"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=Shopify+SEO",
+      imageUrl: "/reports/shopify-seo.svg",
       caseStudyUrl: "/case-study/shopify-seo"
     },
     {
       title: "B2B SEO",
       description: "Developing SEO strategies tailored for B2B companies to attract qualified leads.",
       tags: ["SEO", "B2B", "Lead Generation"],
-      imageUrl: "https://placehold.co/600x400/f5f5f5/000000?text=B2B+SEO",
+      imageUrl: "/reports/b2b-seo.svg",
       caseStudyUrl: "/case-study/b2b-seo"
     },
   ];

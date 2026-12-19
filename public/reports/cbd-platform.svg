@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+<title id="title">cbd-platform: reported organic traffic growth 278% over 5 months</title>
+<rect width="640" height="400" fill="#101d32"/>
+<g font-family="Arial, sans-serif" fill="#f3f7ff">
+<g fill="#73e5ce"><rect x="36" y="39" width="7" height="11" rx="2"/><rect x="47" y="33" width="7" height="17" rx="2"/><rect x="58" y="26" width="7" height="24" rx="2"/></g>
+<text x="80" y="48" font-size="20" letter-spacing="2">SEO REPORT</text><text x="602" y="48" font-size="22" text-anchor="end">5 months</text>
+<path d="M36 74 H604 M36 301 H604" stroke="#34445d"/>
+<text x="36" y="116" font-size="24">Organic traffic</text><text x="36" y="194" font-size="74" font-weight="bold" fill="#73e5ce">+278%</text>
+<text x="38" y="250" font-size="20" fill="#b9cbe1">Traffic index</text><text x="38" y="276" font-size="20" fill="#b9cbe1">Start = 100</text>
+<rect x="366" y="213.84" width="84" height="30.16" fill="#8098b7" rx="5"/><text x="408" y="201.84" font-size="23" text-anchor="middle">100</text><text x="408" y="275" font-size="21" text-anchor="middle">Start</text>
+<rect x="504" y="130.0" width="84" height="114.0" fill="#73e5ce" rx="5"/><text x="546" y="118.0" font-size="23" text-anchor="middle">378</text><text x="546" y="275" font-size="21" text-anchor="middle">End</text>
+<text x="36" y="358" font-size="23">Leads <tspan fill="#73e5ce" font-weight="bold">+183%</tspan></text><text x="604" y="358" text-anchor="end" font-size="23">Cost per acquisition <tspan fill="#73e5ce" font-weight="bold">−61%</tspan></text></g></svg>
