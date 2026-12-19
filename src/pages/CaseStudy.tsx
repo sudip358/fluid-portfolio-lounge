@@ -59,7 +59,7 @@ interface CaseStudy {
 }
 
 // Case study data
-const caseStudies: Record<string, CaseStudy> = {
+export const caseStudies: Record<string, CaseStudy> = {
   "pr-link-building": {
     id: "pr-link-building",
     title: "PR Link Building Campaign",

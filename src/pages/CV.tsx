@@ -217,7 +217,7 @@ const CV = () => {
               Sudip Kumar
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto animate-enter" style={{ animationDelay: "0.1s" }}>
-              SEO Specialist with 10+ years of experience in developing and implementing successful search strategies for businesses worldwide.
+              SEO Specialist with 12+ years of experience in developing and implementing successful search strategies for businesses worldwide.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mt-8 animate-enter" style={{ animationDelay: "0.2s" }}>
@@ -225,7 +225,7 @@ const CV = () => {
                 <a href="#contact">Get in Touch</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full group px-6">
-                <a href="/Sudiip-Kumr-Resume-Accenture.pdf" className="flex items-center gap-2">
+                <a href="/Sudiip-Kumr-Resume.pdf" className="flex items-center gap-2">
                   Download CV 
                   <Download className="h-4 w-4 transition-transform group-hover:translate-y-1" />
                 </a>
@@ -259,7 +259,7 @@ const CV = () => {
             <div className="space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">About Me</h2>
               <p className="text-xl text-muted-foreground max-w-2xl">
-                A seasoned SEO professional with over 10 years of experience in helping businesses achieve their digital marketing goals.
+                A seasoned SEO professional with over 12 years of experience in helping businesses achieve their digital marketing goals.
               </p>
             </div>
 
@@ -268,7 +268,7 @@ const CV = () => {
                 <div className="space-y-4">
                   <h3 className="text-2xl font-semibold">My Journey</h3>
                   <p className="text-muted-foreground">
-                    I started my SEO career in 2013 at Ebuzznet in India, where I learned the foundations of keyword research and optimization. Over the years, I've worked with companies across the globe, including PearlLike Technology, Latched INC, Aphex Media, Gyalabs, and DigiMar, progressively taking on more responsibility and leadership roles.
+                    I started my SEO career in 2013 at Ebuzznet in India, where I learned the foundations of keyword research and optimization. Over the years, I've worked with companies across the globe, including PearlLike Technology, Latched INC, Aphex Media, Gyalabs, and a confidential US company, progressively taking on more responsibility and leadership roles.
                   </p>
                   <p className="text-muted-foreground">
                     My experience spans multiple industries and niches, from e-commerce and health essentials to CBD products, casino, and mental health websites. This diverse background has equipped me with a versatile skill set and the ability to adapt SEO strategies to different business contexts.
@@ -315,7 +315,7 @@ const CV = () => {
             <div className="space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Work Experience</h2>
               <p className="text-xl text-muted-foreground max-w-2xl">
-                A decade of progressive experience in SEO strategy and implementation across global companies.
+                Over 12 years of progressive experience in SEO strategy and implementation across global companies.
               </p>
             </div>
 
@@ -325,7 +325,7 @@ const CV = () => {
                   <h3 className="font-medium">Team Lead</h3>
                   <p className="text-sm text-muted-foreground">10/2023 - Current</p>
                 </div>
-                <p className="text-sm text-muted-foreground mb-2">DigiMar, United States</p>
+                <p className="text-sm text-muted-foreground mb-2">Confidential, United States</p>
                 <ul className="space-y-1 text-sm">
                   <li>• Led a cross-functional SEO team, managing writers, developers, and SEO specialists</li>
                   <li>• Managed SEO automation & reporting, leveraging tools like Google Analytics, Ahrefs, SEMrush</li>
@@ -425,7 +425,7 @@ const CV = () => {
             <div className="space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Skills & Expertise</h2>
               <p className="text-xl text-muted-foreground max-w-2xl">
-                Specialized skills developed over a decade in the SEO industry.
+                Specialized skills developed over 12 years in the SEO industry.
               </p>
             </div>
 

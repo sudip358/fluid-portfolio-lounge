@@ -6,11 +6,13 @@ import { SplashCursor } from "@/components/ui/splash-cursor";
 import CV from "@/pages/CV";
 import Projects from "@/pages/Projects";
 import CaseStudy from "@/pages/CaseStudy";
+import { SeoHead } from "@/components/SeoHead";
 
 function App() {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <Router>
+        <SeoHead />
         <SplashCursor />
         <div className="min-h-screen flex flex-col">
           <CustomNavbar />
