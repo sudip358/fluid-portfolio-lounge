@@ -1063,11 +1063,10 @@ const CaseStudy = () => {
           <p className="mt-4 text-sm text-muted-foreground">The traffic index sets starting traffic to 100.</p>
           <figure className="mt-10">
             <a className="block rounded-xl overflow-hidden cursor-zoom-in" href={`/reports/${caseStudy.id}-search.svg`} target="_blank" rel="noopener noreferrer">
-              <img className="w-full" width="1160" height="866" loading="lazy"
+              <img className="w-full" width="1160" height="834" loading="lazy"
                 src={`/reports/${caseStudy.id}-search.svg`}
                 alt={`${caseStudy.title}: recreated ranking comparison for ${caseStudy.keywords.length} featured queries, showing start and end counts at positions 1 through 10. Open full size.`} />
             </a>
-            <figcaption className="mt-3 text-sm text-muted-foreground">Recreated from the rankings in this case study, not a Google Search Console screenshot. Each point counts keywords at that rank or better. Select the report to enlarge.</figcaption>
           </figure>
         </div>
       </section>
