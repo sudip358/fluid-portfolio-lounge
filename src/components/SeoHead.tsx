@@ -35,6 +35,7 @@ export function SeoHead() {
     let title = DEFAULT_TITLE;
     let description = DEFAULT_DESCRIPTION;
     let path = "/";
+    let robots = "index, follow, max-image-preview:large";
 
     if (pathname.startsWith("/projects")) {
       title = "SEO Projects and Case Studies | Sudip Kumar";
@@ -47,6 +48,11 @@ export function SeoHead() {
         title = `${study.title} Case Study | Sudip Kumar`;
         description = `${study.title} case study (${study.industry}, ${study.duration}) by Sudip Kumar, SEO team lead.`;
         path = `/case-study/${id}`;
+      } else {
+        // Unknown case study: the page shows "not found", so keep it out of the index.
+        title = "Case Study Not Found | Sudip Kumar";
+        robots = "noindex, follow";
+        path = pathname;
       }
     }
 
@@ -58,7 +64,14 @@ export function SeoHead() {
     setMeta("property", "og:url", url);
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
+    setMeta("name", "robots", robots);
     setCanonical(url);
+
+    // The profile schema describes the home page only, so switch it off on other routes.
+    const profileSchema = document.getElementById("profile-jsonld");
+    if (profileSchema) {
+      profileSchema.setAttribute("type", pathname === "/" ? "application/ld+json" : "text/plain");
+    }
   }, [pathname]);
 
   return null;

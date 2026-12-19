@@ -9,7 +9,10 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
 
-    <!-- Social sharing. Canonical, og:url and per-page titles are set per route in src/components/SeoHead.tsx -->
+    <!-- Home page tags. Other routes get their own copies at build time (scripts/prerender-routes.mjs)
+         and are kept current in the browser by src/components/SeoHead.tsx. -->
+    <link rel="canonical" href="https://sudipkumr.pages.dev/" />
+    <meta property="og:url" content="https://sudipkumr.pages.dev/" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Sudip Kumar" />
     <meta property="og:title" content="Sudip Kumar | SEO Team Lead, E-commerce &amp; Technical SEO" />
@@ -25,7 +28,7 @@
     <meta name="twitter:description" content="SEO team lead with 12+ years in e-commerce, Shopify and technical SEO." />
     <meta name="twitter:image" content="https://sudipkumr.pages.dev/og-image.png" />
 
-    <script type="application/ld+json">
+    <script id="profile-jsonld" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",

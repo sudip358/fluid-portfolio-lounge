@@ -1,0 +1,82 @@
+// After `vite build`, writes one HTML file per route (dist/projects.html, dist/case-study/<id>.html)
+// with that route's own title, description, canonical and social tags, so crawlers and link previews
+// that don't run JavaScript see the right page. React still renders the full page on load.
+// Keep the titles and descriptions in step with src/components/SeoHead.tsx.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+
+const SITE_URL = "https://sudipkumr.pages.dev";
+const dist = process.argv[2] || "dist";
+const caseStudySource = process.argv[3] || "src/pages/CaseStudy.tsx";
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function readStudies() {
+  const src = readFileSync(caseStudySource, "utf8");
+  const re = /id:\s*"([^"]+)",\s*title:\s*"([^"]+)",\s*client:\s*"[^"]*",\s*industry:\s*"([^"]+)",\s*duration:\s*"([^"]+)"/g;
+  const studies = [];
+  for (const m of src.matchAll(re)) studies.push({ id: m[1], title: m[2], industry: m[3], duration: m[4] });
+  return studies;
+}
+
+function setTag(html, pattern, replacement) {
+  return pattern.test(html) ? html.replace(pattern, replacement) : html.replace("</head>", `    ${replacement}\n  </head>`);
+}
+
+function render(base, { path, title, description, h1, body }) {
+  const url = `${SITE_URL}${path}`;
+  let html = base;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`);
+  html = setTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}" />`);
+  html = setTag(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(description)}" />`);
+  html = setTag(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(title)}" />`);
+  html = setTag(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(description)}" />`);
+  html = setTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
+  html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
+  // The profile schema belongs to the home page only.
+  html = html.replace(/\s*<script id="profile-jsonld"[\s\S]*?<\/script>/, "");
+  // Swap the home page's plain HTML copy for this route's own heading and links.
+  const main = `<main style="max-width:720px;margin:0 auto;padding:96px 24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6">
+        <h1>${esc(h1)}</h1>
+        <p>${esc(description)}</p>
+        ${body}
+        <p><a href="/">Sudip Kumar, SEO Team Lead</a> · <a href="/projects">All projects</a></p>
+      </main>`;
+  html = html.replace(/<main style=[\s\S]*?<\/main>/, main);
+  return html;
+}
+
+const base = readFileSync(join(dist, "index.html"), "utf8");
+const studies = readStudies();
+if (studies.length === 0) {
+  console.warn("prerender-routes: no case studies found, skipping");
+  process.exit(0);
+}
+
+const list = `<ul>\n${studies.map((s) => `          <li><a href="/case-study/${s.id}">${esc(s.title)}</a></li>`).join("\n")}\n        </ul>`;
+writeFileSync(
+  join(dist, "projects.html"),
+  render(base, {
+    path: "/projects",
+    title: "SEO Projects and Case Studies | Sudip Kumar",
+    description: "SEO projects by Sudip Kumar across e-commerce, Shopify, programmatic SEO, B2B and link building.",
+    h1: "SEO Projects and Case Studies",
+    body: list,
+  })
+);
+
+mkdirSync(join(dist, "case-study"), { recursive: true });
+for (const s of studies) {
+  writeFileSync(
+    join(dist, "case-study", `${s.id}.html`),
+    render(base, {
+      path: `/case-study/${s.id}`,
+      title: `${s.title} Case Study | Sudip Kumar`,
+      description: `${s.title} case study (${s.industry}, ${s.duration}) by Sudip Kumar, SEO team lead.`,
+      h1: s.title,
+      body: "",
+    })
+  );
+}
+console.log(`prerender-routes: wrote projects.html and ${studies.length} case study pages`);
