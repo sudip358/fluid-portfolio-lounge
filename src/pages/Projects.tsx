@@ -100,7 +100,6 @@ const Projects = () => {
       description: "Complete SEO strategy and implementation for a health essentials e-commerce platform.",
       tags: ["SEO", "E-commerce", "Content Strategy"],
       imageUrl: "/reports/e-commerce-seo.svg",
-      liveUrl: "https://example.com/health-essentials",
       caseStudyUrl: "/case-study/e-commerce-seo"
     },
     {
@@ -109,7 +108,6 @@ const Projects = () => {
       description: "Developed a comprehensive ranking system and link building strategy for a gaming platform.",
       tags: ["SEO", "Casino", "Link Building"],
       imageUrl: "/reports/casino-ranking.svg",
-      liveUrl: "https://example.com/casino-platform",
       caseStudyUrl: "/case-study/casino-ranking"
     },
     {
@@ -118,7 +116,6 @@ const Projects = () => {
       description: "Technical SEO and content optimization for a CBD product company.",
       tags: ["SEO", "CBD", "Technical SEO"],
       imageUrl: "/reports/cbd-platform.svg",
-      liveUrl: "https://example.com/cbd-products",
       caseStudyUrl: "/case-study/cbd-platform"
     },
     {
@@ -127,7 +124,6 @@ const Projects = () => {
       description: "Complete SEO audit and strategy implementation for an essential oils company.",
       tags: ["SEO", "Health", "Content Marketing"],
       imageUrl: "/reports/essential-oils.svg",
-      liveUrl: "https://example.com/essential-oils",
       caseStudyUrl: "/case-study/essential-oils"
     },
     {
@@ -136,7 +132,6 @@ const Projects = () => {
       description: "SEO and content strategy for a mental health resources website.",
       tags: ["SEO", "Mental Health", "Content"],
       imageUrl: "/reports/mental-health.svg",
-      liveUrl: "https://example.com/mental-health",
       caseStudyUrl: "/case-study/mental-health"
     },
     {
@@ -145,7 +140,6 @@ const Projects = () => {
       description: "Executed PR link-building campaigns, securing high-authority backlinks from publications.",
       tags: ["SEO", "PR", "Link Building"],
       imageUrl: "/reports/pr-link-building.svg",
-      liveUrl: "https://example.com/fintech-startup",
       caseStudyUrl: "/case-study/pr-link-building"
     },
     {
@@ -154,7 +148,6 @@ const Projects = () => {
       description: "Leveraging automation and data to scale SEO efforts across large websites.",
       tags: ["SEO", "Programmatic", "Automation"],
       imageUrl: "/reports/programmatic-seo.svg",
-      liveUrl: "https://example.com/programmatic-seo",
       caseStudyUrl: "/case-study/programmatic-seo"
     },
     {
@@ -163,7 +156,6 @@ const Projects = () => {
       description: "Optimizing Shopify stores for search engines to drive organic traffic and sales.",
       tags: ["SEO", "Shopify", "E-commerce"],
       imageUrl: "/reports/shopify-seo.svg",
-      liveUrl: "https://example.com/shopify-store",
       caseStudyUrl: "/case-study/shopify-seo"
     },
     {
@@ -172,7 +164,6 @@ const Projects = () => {
       description: "Developing SEO strategies tailored for B2B companies to attract qualified leads.",
       tags: ["SEO", "B2B", "Lead Generation"],
       imageUrl: "/reports/b2b-seo.svg",
-      liveUrl: "https://example.com/b2b-company",
       caseStudyUrl: "/case-study/b2b-seo"
     },
   ];
