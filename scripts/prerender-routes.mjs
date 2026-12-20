@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-const SITE_URL = "https://sudipkumr.pages.dev";
+const SITE_URL = "https://sudipkumar.com";
 const dist = process.argv[2] || "dist";
 const caseStudySource = process.argv[3] || "src/pages/CaseStudy.tsx";
 

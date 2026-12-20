@@ -5,6 +5,6 @@
 # Only the former public hostname redirects. Netlify branch previews stay independent.
 [[redirects]]
   from = "https://sudipkumr.netlify.app/*"
-  to = "https://sudipkumr.pages.dev/:splat"
+  to = "https://sudipkumar.com/:splat"
   status = 301
   force = true

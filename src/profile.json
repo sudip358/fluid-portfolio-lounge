@@ -1,17 +1,17 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "url": "https://sudipkumr.pages.dev/",
+  "url": "https://sudipkumar.com/",
   "name": "Sudip Kumar | Growth Marketing & AI Automation Lead",
   "mainEntity": {
     "@type": "Person",
-    "@id": "https://sudipkumr.pages.dev/#person",
+    "@id": "https://sudipkumar.com/#person",
     "name": "Sudip Kumar",
     "alternateName": "Sudiip Kumr",
     "jobTitle": "Team Lead",
     "description": "Builds AI agents, outreach workflows and email campaigns, and works on conversion and organic growth. 12+ years in marketing.",
-    "url": "https://sudipkumr.pages.dev/",
-    "image": "https://sudipkumr.pages.dev/og-image.png?v=2",
+    "url": "https://sudipkumar.com/",
+    "image": "https://sudipkumar.com/og-image.png?v=3",
     "sameAs": [
       "https://www.linkedin.com/in/sudiip-kumr/",
       "https://github.com/sudip358"

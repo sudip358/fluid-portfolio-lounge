@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { caseStudies } from "@/pages/CaseStudy";
 import profile from "@/profile.json";
 
-const SITE_URL = "https://sudipkumr.pages.dev";
+const SITE_URL = "https://sudipkumar.com";
 const DEFAULT_TITLE = "Sudip Kumar | Growth Marketing & AI Automation Lead";
 const DEFAULT_DESCRIPTION =
   "Explore Sudip Kumar’s growth marketing results, try interactive AI workflow simulations and see his first 90 days leading a growth team.";

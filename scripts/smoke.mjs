@@ -1,9 +1,9 @@
-// Run with: node scripts/smoke.mjs https://<preview>.sudipkumr.pages.dev
+// Run with: node scripts/smoke.mjs https://sudipkumar.com (or https://<preview>.sudipkumr.pages.dev)
 // Requires playwright-core and CHROMIUM_BIN. Browser checks are read-only.
 import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 const base=process.argv[2];
-if (!base || !/^https:\/\/(?:[a-z0-9-]+\.)?sudipkumr\.pages\.dev$/.test(base)) throw Error('Pass a portfolio origin');
+if (!base || !/^https:\/\/(?:sudipkumar\.com|[a-z0-9-]+\.sudipkumr\.pages\.dev)$/.test(base)) throw Error('Pass the primary domain or an isolated portfolio preview');
 const routes=['/', '/projects','/case-study/shopify-seo'];
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN,args:['--disable-webgl']});
 try {
@@ -27,7 +27,7 @@ try {
  for(const path of ['/', '/projects', ...links]){
   await p.goto(base+path,{waitUntil:'domcontentloaded'});await p.waitForSelector('.hire-button');await p.waitForTimeout(350);
   titles.add(await p.title());descriptions.add(await p.locator('meta[name="description"]').getAttribute('content'));
-  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://sudipkumr.pages.dev'+path);
+  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://sudipkumar.com'+path);
   assert.equal(await p.locator('#profile-jsonld').count(),path==='/'?1:0);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(path==='/projects')continue;
@@ -46,6 +46,6 @@ try {
  }
  assert.equal(titles.size,11);assert.equal(descriptions.size,11);assert.equal(fresh,21);
  await p.locator('.hire-button').click();await p.waitForURL(base+'/#contact');await p.waitForSelector('#profile-jsonld',{state:'attached'});
- assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://sudipkumr.pages.dev/');
+ assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://sudipkumar.com/');
  assert.deepEqual(errors,[]);console.log({uniqueTitles:titles.size,uniqueDescriptions:descriptions.size,rows,fresh,errors});
 }finally{await browser.close()}
