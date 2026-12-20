@@ -3,9 +3,9 @@ import { useLocation } from "react-router-dom";
 import { caseStudies } from "@/pages/CaseStudy";
 
 const SITE_URL = "https://sudipkumr.pages.dev";
-const DEFAULT_TITLE = "Sudip Kumar | Growth Marketing & AI Automation";
+const DEFAULT_TITLE = "Sudip Kumar | Growth Marketing & AI Automation Lead";
 const DEFAULT_DESCRIPTION =
-  "Explore Sudip Kumar’s work in AI agents, email outreach, lifecycle marketing, conversion optimization, organic growth and software products.";
+  "Explore Sudip Kumar’s growth marketing results, try interactive AI workflow simulations and see his first 90 days leading a growth team.";
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

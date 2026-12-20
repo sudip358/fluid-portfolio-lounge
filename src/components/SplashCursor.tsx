@@ -171,13 +171,19 @@ function SplashCursor({
       return status === gl.FRAMEBUFFER_COMPLETE;
     }
 
+    type UniformMap = Record<string, WebGLUniformLocation | null>;
     class Material {
+      declare vertexShader: WebGLShader;
+      declare fragmentShaderSource: string;
+      declare programs: WebGLProgram[];
+      declare activeProgram: WebGLProgram | null;
+      declare uniforms: UniformMap;
       constructor(vertexShader, fragmentShaderSource) {
         this.vertexShader = vertexShader;
         this.fragmentShaderSource = fragmentShaderSource;
         this.programs = [];
         this.activeProgram = null;
-        this.uniforms = [];
+        this.uniforms = {};
       }
       setKeywords(keywords) {
         let hash = 0;
@@ -202,6 +208,8 @@ function SplashCursor({
     }
 
     class Program {
+      declare program: WebGLProgram;
+      declare uniforms: UniformMap;
       constructor(vertexShader, fragmentShader) {
         this.uniforms = {};
         this.program = createProgram(vertexShader, fragmentShader);
@@ -223,7 +231,7 @@ function SplashCursor({
     }
 
     function getUniforms(program) {
-      let uniforms = [];
+      const uniforms: UniformMap = {};
       let uniformCount = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
       for (let i = 0; i < uniformCount; i++) {
         let uniformName = gl.getActiveUniform(program, i).name;
@@ -232,7 +240,7 @@ function SplashCursor({
       return uniforms;
     }
 
-    function compileShader(type, source, keywords) {
+    function compileShader(type, source, keywords?: string[]) {
       source = addKeywords(source, keywords);
       const shader = gl.createShader(type);
       gl.shaderSource(shader, source);
