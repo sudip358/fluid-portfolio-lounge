@@ -9,7 +9,7 @@ const About = () => {
           <div className="space-y-4">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight">About Me</h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              A seasoned SEO professional with over 10 years of experience in helping businesses achieve their digital marketing goals.
+              A seasoned SEO professional with over 12 years of experience in helping businesses achieve their digital marketing goals.
             </p>
           </div>
 
@@ -18,7 +18,7 @@ const About = () => {
               <div className="space-y-4">
                 <h2 className="text-2xl font-semibold">My Journey</h2>
                 <p className="text-muted-foreground">
-                  I started my SEO career in 2013 at Ebuzznet in India, where I learned the foundations of keyword research and optimization. Over the years, I've worked with companies across the globe, including PearlLike Technology, Latched INC, Aphex Media, Gyalabs, and DigiMar, progressively taking on more responsibility and leadership roles.
+                  I started my SEO career in 2013 at Ebuzznet in India, where I learned the foundations of keyword research and optimization. Over the years, I've worked with companies across the globe, including PearlLike Technology, Latched INC, Aphex Media, Gyalabs, and a confidential US company, progressively taking on more responsibility and leadership roles.
                 </p>
                 <p className="text-muted-foreground">
                   My experience spans multiple industries and niches, from e-commerce and health essentials to CBD products, casino, and mental health websites. This diverse background has equipped me with a versatile skill set and the ability to adapt SEO strategies to different business contexts.
@@ -111,7 +111,7 @@ const About = () => {
                   <h3 className="font-medium">Team Lead</h3>
                   <p className="text-sm text-muted-foreground">10/2023 - Current</p>
                 </div>
-                <p className="text-sm text-muted-foreground mb-2">DigiMar, United States</p>
+                <p className="text-sm text-muted-foreground mb-2">Confidential, United States</p>
                 <ul className="space-y-1 text-sm">
                   <li>• Led a cross-functional SEO team, managing writers, developers, and SEO specialists</li>
                   <li>• Managed SEO automation & reporting, leveraging tools like Google Analytics, Ahrefs, SEMrush</li>

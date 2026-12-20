@@ -14,7 +14,7 @@ const Index = () => {
               Sudip Kumar
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto animate-enter" style={{ animationDelay: "0.1s" }}>
-              SEO Specialist with 10+ years of experience in developing and implementing successful search strategies for businesses worldwide.
+              SEO Specialist with 12+ years of experience in developing and implementing successful search strategies for businesses worldwide.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mt-8 animate-enter" style={{ animationDelay: "0.2s" }}>
