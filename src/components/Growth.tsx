@@ -36,13 +36,14 @@ export function Growth(){
       <div className="g-label">Sudip Kumar · Growth marketing & AI</div>
       <h1>I lead growth teams.<br/><em>I build the workflows.</em></h1>
       <p className="g-intro">I’ve spent 12+ years in marketing, from search and outreach to customer retention. I build AI agents, email campaigns and conversion tests to help teams turn more leads into customers.</p>
-      <div className="g-actions"><a href="#contact">Discuss a role <ArrowRight size={17}/></a><a download href="/Sudiip-Kumr-Resume.pdf"><Download size={16}/> Download CV</a></div>
+      <p className="mobile-proof">Automated email campaigns increased conversion rates by <strong>20%</strong> in my current role.</p>
+      <div className="g-actions"><a href="#contact">Discuss a role <ArrowRight size={17}/></a><a download href="/Sudip-Kumar-Resume.pdf"><Download size={16}/> Download CV</a></div>
       <a href="#plan" className="text-link">My first 90 days on your team <ArrowUpRight size={16}/></a>
     </div>
     <AutomationLab/>
    </div>
    <section className="g-wrap impact" aria-label="Results from my résumé">
-     <div className="g-label">Selected results <a href="/Sudiip-Kumr-Resume.pdf">View résumé <ArrowUpRight size={15}/></a></div>
+     <div className="g-label">Selected results <a href="/Sudip-Kumar-Resume.pdf">View résumé <ArrowUpRight size={15}/></a></div>
      <dl className="g-stats">{outcomes.map(([num,desc,context])=><div key={desc}><dt>{desc}</dt><dd><b>{num}</b><small>{context}</small></dd></div>)}</dl>
    </section>
    <section className="g-wrap g-band pitch" id="why">
@@ -59,6 +60,18 @@ export function Growth(){
      </div>
    </section>
    <StackMap/>
+   <section className="g-wrap fieldwork" aria-labelledby="fieldwork-title">
+     <div className="g-label">From my work</div>
+     <h2 id="fieldwork-title">What changed after the click</h2>
+     <div className="work-examples">
+       <article><h3>Email marketing and retention</h3>
+       <p>As team lead, I worked on customer segmentation, lead nurturing and automated email campaigns. I measured email conversions separately from the longer-term results of our CRM work.</p>
+       <p><strong>Results:</strong> Email conversion rates rose 20%. The CRM work improved retention by 30% and customer lifetime value by 25%.</p></article>
+       <article><h3>Reducing funnel abandonment</h3>
+       <p>At Aphex Media, I used customer interaction data to identify drop-offs and improve the conversion funnel. I also built automated follow-ups and brought analytics and CRM reporting together.</p>
+       <p><strong>Result:</strong> Funnel abandonment fell 25%.</p></article>
+     </div>
+   </section>
    <section className="g-wrap g-band" id="skills"><div className="g-label">04 / Expertise</div><h2>How I work</h2>
      <div className="g-grid">{capabilities.map(([Icon,title,desc])=><article key={title}><Icon/><h3>{title}</h3><p>{desc}</p></article>)}</div>
    </section>

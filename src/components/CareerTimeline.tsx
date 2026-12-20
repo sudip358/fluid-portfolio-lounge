@@ -46,7 +46,7 @@ const roles = [
   },
   {
     "title": "Senior SEO Manager",
-    "dates": "Dec 2016 – Dec 2017",
+    "dates": "2017",
     "organization": "Pearl Like Technology, India",
     "facts": [
       "Implemented on-page and off-page SEO strategies, resulting in a 25% increase in organic search traffic.",
@@ -58,8 +58,8 @@ const roles = [
     ]
   },
   {
-    "title": "Jr Search Engine Optimization Expert",
-    "dates": "Feb 2015 – Dec 2016",
+    "title": "Junior SEO Manager",
+    "dates": "2015 – 2016",
     "organization": "Pearl Like Technology, Indore, Madhya Pradesh, India",
     "facts": [
       "Specialized in outreach services, healthcare, e-commerce, and backlink building.",
@@ -68,7 +68,7 @@ const roles = [
     ]
   },
   {
-    "title": "Assistant Search Engine Optimization Manager",
+    "title": "Assistant SEO Manager",
     "dates": "Aug 2013 – Jan 2015",
     "organization": "Ebuzznet, India",
     "facts": [

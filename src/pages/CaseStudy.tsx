@@ -29,7 +29,7 @@ interface CaseStudy {
   approach: string;
   implementation: string[];
   prLinkBuilding: string[];
-  HAROLinkBuilding: string[];
+  outreach: string[];
   supportingActivities: string[];
   keywords: Array<{
     keyword: string;
@@ -39,7 +39,7 @@ interface CaseStudy {
   linkBuildingResults: {
     highAuthorityLinks: number;
     midTierLinks: number;
-    featuredPublications: string[];
+
     domainAuthorityIncrease: string;
     referralTrafficSources: number;
   };
@@ -50,16 +50,10 @@ interface CaseStudy {
     viralContentPieces: number;
     socialShares: number;
   };
-  testimonial?: {
-    quote: string;
-    author: string;
-    position: string;
-    company: string;
-  };
 }
 
 // Case study data
-const caseStudies: Record<string, CaseStudy> = {
+export const caseStudies: Record<string, CaseStudy> = {
   "pr-link-building": {
     id: "pr-link-building",
     title: "PR Link Building Campaign",
@@ -81,7 +75,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Established relationships with key financial journalists",
       "Secured features in major financial publications"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Implemented broken link building campaign targeting finance resource pages",
       "Created strategic resource content to fill identified gaps",
       "Provided expert commentary for industry news pieces",
@@ -108,8 +102,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 53,
       midTierLinks: 28,
-      featuredPublications: ["Forbes", "Bloomberg", "Business Insider", "CNBC", "Financial Times"],
-      domainAuthorityIncrease: "35% (from DA 25 to DA 34)",
+
+      domainAuthorityIncrease: "25 → 34",
       referralTrafficSources: 12
     },
     businessImpact: {
@@ -118,12 +112,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "37%",
       viralContentPieces: 3,
       socialShares: 50000
-    },
-    testimonial: {
-      quote: "The PR link building campaign transformed our online presence. Not only did we see dramatic improvements in our search rankings, but the quality of publications featuring our brand elevated our industry authority significantly.",
-      author: "Sarah Johnson",
-      position: "Marketing Director",
-      company: "FinTech Startup"
     },
 
   },
@@ -147,7 +135,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured features in health publications and wellness websites",
       "Implemented digital PR campaign around seasonal health topics"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Identified broken links on health resource websites",
       "Created comprehensive health guides to replace broken content",
       "Reached out to webmasters with replacement content",
@@ -174,8 +162,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 38,
       midTierLinks: 45,
-      featuredPublications: ["Healthline", "MindBodyGreen", "Prevention", "Women's Health", "Men's Journal"],
-      domainAuthorityIncrease: "42% (from DA 22 to DA 31)",
+
+      domainAuthorityIncrease: "22 → 31",
       referralTrafficSources: 18
     },
     businessImpact: {
@@ -184,12 +172,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "52%",
       viralContentPieces: 4,
       socialShares: 75000
-    },
-    testimonial: {
-      quote: "The SEO optimization strategy completely transformed our business. We've seen a dramatic increase in organic traffic and sales, while significantly reducing our dependence on paid advertising. The ROI has been exceptional.",
-      author: "Michael Chen",
-      position: "E-commerce Director",
-      company: "Health Essentials"
     },
 
   },
@@ -213,7 +195,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured features in iGaming Business, Gambling Insider, and Casino News Daily",
       "Developed 'responsible gambling' campaign for mainstream media coverage"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Monitored HARO queries daily for gambling industry opportunities",
       "Provided expert commentary on responsible gambling practices",
       "Connected with financial journalists for casino economy stories",
@@ -240,8 +222,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 42,
       midTierLinks: 65,
-      featuredPublications: ["iGaming Business", "Gambling Insider", "Casino News Daily", "SBC News", "European Gaming"],
-      domainAuthorityIncrease: "48% (from DA 23 to DA 34)",
+
+      domainAuthorityIncrease: "23 → 34",
       referralTrafficSources: 22
     },
     businessImpact: {
@@ -250,12 +232,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "42%",
       viralContentPieces: 2,
       socialShares: 32000
-    },
-    testimonial: {
-      quote: "The ranking system developed by Sudip's team revolutionized our approach to SEO. The detailed analysis of our competitors and the strategic implementation of technical and content improvements led to significant ranking improvements for our most valuable keywords. Our player acquisition costs have dropped dramatically.",
-      author: "James Mitchell",
-      position: "Head of Digital Marketing",
-      company: "Vegas Online Gaming"
     },
 
   },
@@ -279,7 +255,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured features in health publications focusing on alternative remedies",
       "Leveraged third-party lab testing data for credibility in outreach"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Responded to health reporter queries about CBD research and benefits",
       "Provided expert commentary on CBD regulatory developments",
       "Connected with wellness journalists covering natural remedies",
@@ -306,8 +282,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 36,
       midTierLinks: 58,
-      featuredPublications: ["Healthline", "Medical News Today", "Remedy Review", "Project CBD", "Hemp Industry Daily"],
-      domainAuthorityIncrease: "54% (from DA 18 to DA 28)",
+
+      domainAuthorityIncrease: "18 → 28",
       referralTrafficSources: 16
     },
     businessImpact: {
@@ -316,12 +292,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "61%",
       viralContentPieces: 3,
       socialShares: 45000
-    },
-    testimonial: {
-      quote: "The strategic approach to content creation and SEO for our CBD platform transformed our business. By positioning us as an educational resource rather than just a product seller, we've seen incredible growth in organic traffic and customer trust. The technical implementation was flawless, navigating the complex compliance landscape while still achieving impressive rankings.",
-      author: "Rachel Green",
-      position: "Founder & CEO",
-      company: "Nature's Remedy"
     },
 
   },
@@ -345,7 +315,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured expert interview placements in wellness publications",
       "Leveraged sustainable sourcing practices for green lifestyle outreach"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Responded to queries about natural remedies and aromatherapy benefits",
       "Provided expert commentary on essential oil trends and applications",
       "Connected with wellness journalists for natural sleep aid articles",
@@ -372,8 +342,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 28,
       midTierLinks: 47,
-      featuredPublications: ["MindBodyGreen", "Prevention", "Natural Health Magazine", "Wellness Mama", "Mother Earth Living"],
-      domainAuthorityIncrease: "62% (from DA 16 to DA 26)",
+
+      domainAuthorityIncrease: "16 → 26",
       referralTrafficSources: 19
     },
     businessImpact: {
@@ -382,12 +352,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "58%",
       viralContentPieces: 4,
       socialShares: 38000
-    },
-    testimonial: {
-      quote: "The transformation of our website has been nothing short of remarkable. The strategic approach to content development and technical SEO implementation has positioned us as a leading resource in the essential oils space. Our organic traffic has tripled, and we're now ranking for keywords we never thought possible for a business of our size.",
-      author: "Amanda Johnson",
-      position: "Co-Founder",
-      company: "Aromatherapy Essentials"
     },
 
   },
@@ -411,7 +375,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Leveraged therapist expertise for expert commentary in publications",
       "Secured features in major health publications and psychology resources"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Monitored daily for mental health-related media queries",
       "Provided expert therapist commentary on mental health topics",
       "Connected with journalists covering anxiety, depression, and wellness",
@@ -438,8 +402,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 45,
       midTierLinks: 68,
-      featuredPublications: ["Psychology Today", "Verywell Mind", "Medical News Today", "Psych Central", "NAMI Blog"],
-      domainAuthorityIncrease: "75% (from DA 20 to DA 35)",
+
+      domainAuthorityIncrease: "20 → 35",
       referralTrafficSources: 27
     },
     businessImpact: {
@@ -448,12 +412,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "64%",
       viralContentPieces: 5,
       socialShares: 92000
-    },
-    testimonial: {
-      quote: "The SEO strategy transformed our online visibility in the mental health space. By implementing a robust E-E-A-T approach and addressing our content gaps, we've established ourselves as a trusted resource for people seeking mental health information. The increase in organic traffic has allowed us to help more people access the resources they need during difficult times.",
-      author: "Dr. Lisa Matthews",
-      position: "Clinical Director",
-      company: "Mind Wellness Center"
     },
 
   },
@@ -477,7 +435,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured features in major travel and lifestyle publications",
       "Leveraged unique destination data for exclusive media stories"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Monitored travel and tourism queries across HARO and similar platforms",
       "Provided destination-specific data for travel journalists",
       "Offered expert commentary on travel trends and destinations",
@@ -504,8 +462,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 68,
       midTierLinks: 125,
-      featuredPublications: ["Lonely Planet", "Travel + Leisure", "Condé Nast Traveler", "National Geographic", "Forbes Travel"],
-      domainAuthorityIncrease: "108% (from DA 24 to DA 50)",
+
+      domainAuthorityIncrease: "24 → 50",
       referralTrafficSources: 43
     },
     businessImpact: {
@@ -514,12 +472,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "76%",
       viralContentPieces: 7,
       socialShares: 145000
-    },
-    testimonial: {
-      quote: "The programmatic SEO strategy completely transformed our business. We went from struggling to compete with major travel sites to dominating thousands of location-specific searches. The ability to scale our content while maintaining quality has been a game-changer, and the ROI on this project has exceeded our expectations many times over.",
-      author: "David Wilson",
-      position: "CEO",
-      company: "Global Travel Directory"
     },
 
   },
@@ -543,7 +495,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured features in major home decor and lifestyle magazines",
       "Leveraged sustainable and eco-friendly practices for green living publications"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Monitored home, garden and sustainability queries via HARO",
       "Provided expert plant care commentary for lifestyle articles",
       "Connected with journalists writing about indoor gardening trends",
@@ -570,8 +522,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 32,
       midTierLinks: 54,
-      featuredPublications: ["Better Homes & Gardens", "Apartment Therapy", "Real Simple", "Gardenista", "House Beautiful"],
-      domainAuthorityIncrease: "67% (from DA 18 to DA 30)",
+
+      domainAuthorityIncrease: "18 → 30",
       referralTrafficSources: 22
     },
     businessImpact: {
@@ -580,12 +532,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "58%",
       viralContentPieces: 3,
       socialShares: 68000
-    },
-    testimonial: {
-      quote: "The Shopify SEO strategy transformed our online business. Before working with Sudip, we were almost entirely dependent on paid ads. Now, organic traffic drives the majority of our sales, and we're ranking for competitive terms we never thought possible. The most impressive part was how they worked within Shopify's constraints to achieve these results.",
-      author: "Elena Rodriguez",
-      position: "Founder",
-      company: "Urban Botanicals"
     },
 
   },
@@ -609,7 +555,7 @@ const caseStudies: Record<string, CaseStudy> = {
       "Secured features in major business and technology publications",
       "Leveraged case studies and success metrics for industry credibility"
     ],
-    HAROLinkBuilding: [
+    outreach: [
       "Monitored business technology queries across HARO and similar platforms",
       "Provided expert commentary on enterprise software trends",
       "Connected with business journalists covering digital transformation",
@@ -636,8 +582,8 @@ const caseStudies: Record<string, CaseStudy> = {
     linkBuildingResults: {
       highAuthorityLinks: 42,
       midTierLinks: 68,
-      featuredPublications: ["Forbes", "Harvard Business Review", "TechCrunch", "CIO Magazine", "ZDNet"],
-      domainAuthorityIncrease: "83% (from DA 23 to DA 42)",
+
+      domainAuthorityIncrease: "23 → 42",
       referralTrafficSources: 31
     },
     businessImpact: {
@@ -646,12 +592,6 @@ const caseStudies: Record<string, CaseStudy> = {
       costPerAcquisitionDecrease: "53%",
       viralContentPieces: 4,
       socialShares: 52000
-    },
-    testimonial: {
-      quote: "The B2B SEO strategy delivered exceptional results for our enterprise software business. Not only did we see significant improvements in overall organic traffic, but more importantly, the quality of leads generated through organic search is outstanding. Our sales team now regularly receives highly qualified prospects who are much deeper in the buying cycle, leading to shorter sales processes and higher conversion rates.",
-      author: "Jonathan Stevens",
-      position: "Chief Marketing Officer",
-      company: "TechSolutions Enterprise"
     },
 
   }
@@ -734,7 +674,7 @@ const ContactForm = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Message Sent!</AlertDialogTitle>
             <AlertDialogDescription>
-              Congrats! Your message has been sent successfully. Our team is now on it like a ninja! They'll reach out to you soon. Until then, put your feet up, relax, and maybe grab a snack – you've earned it!
+              Thanks for reaching out. I’ll reply to the email address you provided.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -748,7 +688,8 @@ const ContactForm = () => {
 
 const CaseStudy = () => {
   const { id } = useParams<{ id: string }>();
-  const caseStudy = id ? caseStudies[id] : null;
+  const caseStudy = id && Object.prototype.hasOwnProperty.call(caseStudies, id) ? caseStudies[id] : null;
+  const patterns = id === "programmatic-seo";
 
   if (!caseStudy) {
     return (
@@ -833,7 +774,7 @@ const CaseStudy = () => {
                   </li>
                   <li className="flex flex-col">
                     <span className="text-3xl font-bold text-primary">{caseStudy.linkBuildingResults.domainAuthorityIncrease}</span>
-                    <span className="text-sm text-muted-foreground">Domain Authority Growth</span>
+                    <span className="text-sm text-muted-foreground">Domain Authority (start → end)</span>
                   </li>
                 </ul>
               </Card>
@@ -850,7 +791,7 @@ const CaseStudy = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="space-y-8">
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold">PR Link Building Strategy</h3>
+                <h3 className="text-xl font-semibold">Digital PR</h3>
                 <ul className="space-y-2">
                   {caseStudy.prLinkBuilding.map((item, index) => (
                     <li key={index} className="flex items-start">
@@ -862,9 +803,9 @@ const CaseStudy = () => {
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold">HARO Link Building Technique</h3>
+                <h3 className="text-xl font-semibold">Outreach and editorial work</h3>
                 <ul className="space-y-2">
-                  {caseStudy.HAROLinkBuilding.map((item, index) => (
+                  {caseStudy.outreach.map((item, index) => (
                     <li key={index} className="flex items-start">
                       <span className="w-2 h-2 bg-primary rounded-full mr-2 mt-2"></span>
                       <span>{item}</span>
@@ -876,7 +817,7 @@ const CaseStudy = () => {
             
             <div className="space-y-8">
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold">Supporting SEO Activities</h3>
+                <h3 className="text-xl font-semibold">On-site and supporting work</h3>
                 <ul className="space-y-2">
                   {caseStudy.supportingActivities.map((item, index) => (
                     <li key={index} className="flex items-start">
@@ -888,39 +829,10 @@ const CaseStudy = () => {
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold">Implementation Timeline</h3>
-                <div className="neo-blur p-6 rounded-xl">
-                  <div className="space-y-4">
-                    <div className="flex items-start">
-                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold mr-4">1</div>
-                      <div>
-                        <h4 className="font-medium">Week 1-2: Strategy & Asset Development</h4>
-                        <p className="text-sm text-muted-foreground">Audit, competitor analysis, and content planning</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start">
-                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold mr-4">2</div>
-                      <div>
-                        <h4 className="font-medium">Week 3-6: Initial Outreach & Content Creation</h4>
-                        <p className="text-sm text-muted-foreground">First wave of outreach and content development</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start">
-                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold mr-4">3</div>
-                      <div>
-                        <h4 className="font-medium">Week 7-10: Relationship Building & Follow-ups</h4>
-                        <p className="text-sm text-muted-foreground">Nurturing relationships and securing initial placements</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start">
-                      <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold mr-4">4</div>
-                      <div>
-                        <h4 className="font-medium">Week 11-12: Final Push & Reporting</h4>
-                        <p className="text-sm text-muted-foreground">Last wave of outreach and comprehensive reporting</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <h3 className="text-xl font-semibold">Project work over {caseStudy.duration}</h3>
+                <ul className="space-y-3 list-disc pl-5">
+                  {caseStudy.implementation.map(item => <li key={item}>{item}</li>)}
+                </ul>
               </div>
             </div>
           </div>
@@ -934,21 +846,23 @@ const CaseStudy = () => {
           
           <div className="space-y-12">
             <div className="space-y-6">
-              <h3 className="text-2xl font-semibold">Top 10 Keywords & SERP Positions</h3>
+              <h3 className="text-2xl font-semibold">{patterns ? "Travel query patterns" : "Featured keyword rankings"}</h3>
               <div className="overflow-x-auto">
+                {patterns && <p className="text-sm text-muted-foreground mb-3">Brackets mark variable parts of a travel query. Each row represents a pattern, not a literal search or an average across destinations.</p>}
                 <table className="w-full border-collapse">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left py-4 px-2">Keyword</th>
+                      <th className="text-left py-4 px-2">{patterns ? "Query pattern" : "Keyword"}</th>
                       <th className="text-center py-4 px-2">Initial Position</th>
-                      <th className="text-center py-4 px-2">Current Position</th>
-                      <th className="text-center py-4 px-2">Improvement</th>
+                      <th className="text-center py-4 px-2">End Position</th>
+                      <th className="text-center py-4 px-2">Change</th>
                     </tr>
                   </thead>
                   <tbody>
                     {caseStudy.keywords.map((keyword, index) => {
-                      const initialPos = typeof keyword.initialPosition === 'number' ? keyword.initialPosition : 100;
-                      const improvement = typeof initialPos === 'number' ? initialPos - keyword.currentPosition : '—';
+                      const improvement = typeof keyword.initialPosition === 'number'
+                        ? keyword.initialPosition - keyword.currentPosition
+                        : `New at #${keyword.currentPosition}`;
                       
                       return (
                         <tr key={index} className="border-b">
@@ -977,7 +891,7 @@ const CaseStudy = () => {
                     <span className="font-bold">{caseStudy.linkBuildingResults.midTierLinks}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span>Domain Authority Increase</span>
+                    <span>Domain Authority (start → end)</span>
                     <span className="font-bold">{caseStudy.linkBuildingResults.domainAuthorityIncrease}</span>
                   </div>
                   <div className="flex justify-between items-center">
@@ -986,18 +900,8 @@ const CaseStudy = () => {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
-                  <h4 className="text-lg font-medium">Featured Publications</h4>
-                  <div className="flex flex-wrap gap-4">
-                    {caseStudy.linkBuildingResults.featuredPublications.map((pub, index) => (
-                      <div key={index} className="px-4 py-2 bg-secondary rounded-full text-sm font-medium">
-                        {pub}
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
-              
+
               <div className="space-y-6">
                 <h3 className="text-2xl font-semibold">Business Impact</h3>
                 <div className="neo-blur p-6 rounded-xl space-y-4">
@@ -1038,7 +942,7 @@ const CaseStudy = () => {
               alt={`Organic traffic up ${caseStudy.businessImpact.organicTrafficIncrease}, leads up ${caseStudy.businessImpact.organicLeadIncrease}, acquisition cost down ${caseStudy.businessImpact.costPerAcquisitionDecrease}`} />
             <figure className="rounded-xl border bg-background p-5">
               <figcaption className="font-semibold text-lg">Keywords in top positions</figcaption>
-              <p className="text-sm text-muted-foreground">Out of {caseStudy.keywords.length} featured keywords</p>
+              <p className="text-sm text-muted-foreground">Out of {caseStudy.keywords.length} {patterns ? "query patterns" : "featured keywords"}</p>
               <div className="flex gap-5 text-sm my-4">
                 <span><span className="inline-block w-3 h-3 rounded-sm bg-slate-400 mr-2"/>Start</span>
                 <span><span className="inline-block w-3 h-3 rounded-sm bg-teal-600 mr-2"/>End</span>
@@ -1071,101 +975,44 @@ const CaseStudy = () => {
         </div>
       </section>
 
-      {/* Testimonial Section */}
-      {caseStudy.testimonial && (
-        <section>
-          <div className="container max-w-5xl mx-auto px-6 py-24">
-            <div className="neo-blur p-8 md:p-12 rounded-xl">
-              <div className="flex flex-col items-center text-center space-y-6">
-                <div className="text-6xl text-primary">"</div>
-                <p className="text-xl md:text-2xl italic max-w-3xl">
-                  {caseStudy.testimonial.quote}
-                </p>
-                <div className="space-y-1">
-                  <p className="font-semibold">{caseStudy.testimonial.author}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {caseStudy.testimonial.position}, {caseStudy.testimonial.company}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Methodology Section */}
-      <section className="bg-secondary/30">
-        <div className="container max-w-5xl mx-auto px-6 py-24">
-          <h2 className="text-3xl font-bold tracking-tight mb-12">Our Methodology</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold">PR Link Building Approach</h3>
-              <p className="text-muted-foreground">
-                Our PR link building approach focuses on creating newsworthy content that naturally attracts high-authority publications. 
-                We identify trending topics in the financial industry, develop data-driven studies, and craft compelling narratives that 
-                journalists find valuable for their readers.
-              </p>
-              <p className="text-muted-foreground">
-                By positioning our client as an industry thought leader and providing exclusive insights, we secure placements in 
-                top-tier publications that significantly boost domain authority and brand credibility.
-              </p>
-            </div>
-            
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold">HARO Link Building Technique</h3>
-              <p className="text-muted-foreground">
-                The HARO technique involves identifying broken links on high-authority resource pages and offering replacement
-                content that fills the gap. We create comprehensive resources that address specific needs in the financial industry, 
-                making them natural candidates for replacing broken links.
-              </p>
-              <p className="text-muted-foreground">
-                This approach provides immediate value to webmasters while securing valuable backlinks from established domains, 
-                creating a win-win scenario that results in sustainable link growth.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Contact Section */}
       <section id="contact">
-        <div className="container max-w-5xl px-6 py-24">
+        <div className="container max-w-5xl mx-auto px-6 py-24">
           <div className="flex flex-col space-y-6">
             <div className="text-center mb-10">
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Get in Touch</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Have a project in mind or want to discuss SEO strategies? Feel free to reach out.
+                Want to discuss this project or a role on your team? Send me a note.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="col-span-1">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,1fr)_2fr] gap-8">
+              <div className="min-w-0">
                 <div className="space-y-6">
                   <Card className="p-6">
                     <div className="flex flex-col space-y-4">
                       <div className="flex items-center space-x-3">
                         <Mail className="h-5 w-5 text-primary" />
-                        <p>sudipkumar211@gmail.com</p>
+                        <a className="break-all hover:underline" href="mailto:sudipkumar211@gmail.com">sudipkumar211@gmail.com</a>
                       </div>
                       <div className="flex items-center space-x-3">
                         <Phone className="h-5 w-5 text-primary" />
-                        <p>+91 8180861312</p>
+                        <a className="hover:underline" href="tel:+917****3196">+91 7057573196</a>
                       </div>
                       <div className="flex items-center space-x-3">
                         <MapPin className="h-5 w-5 text-primary" />
-                        <p>Mumbai, India</p>
+                        <p>India · IST (UTC+5:30)</p>
                       </div>
                       <div className="flex items-center space-x-3">
                         <Linkedin className="h-5 w-5 text-primary" />
-                        <a href="https://www.linkedin.com/in/sudiip-kumr/" className="hover:underline">linkedin.com/in/sudiip-kumr</a>
+                        <a href="https://www.linkedin.com/in/sudiip-kumr/" className="hover:underline">Connect on LinkedIn</a>
                       </div>
                     </div>
                   </Card>
                 </div>
               </div>
 
-              <div className="col-span-2">
+              <div className="min-w-0">
                 <ContactForm />
               </div>
             </div>

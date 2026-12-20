@@ -297,7 +297,7 @@ const CV = () => {
 
             <div className="hire-links">
               <a href="mailto:sudipkumar211@gmail.com?subject=Interview%20invitation"><Mail size={17}/>Invite me to interview</a>
-              <a href="/Sudiip-Kumr-Resume.pdf" download><Download size={17}/>Download CV</a>
+              <a href="/Sudip-Kumar-Resume.pdf" download><Download size={17}/>Download CV</a>
               <a href="https://github.com/sudip358"><Github size={17}/>GitHub</a>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,1fr)_2fr] gap-8">
@@ -311,7 +311,7 @@ const CV = () => {
                       </div>
                       <div className="flex items-center space-x-3">
                         <Phone className="h-5 w-5 text-primary" />
-                        <p>+91 8180861312</p>
+                        <a className="hover:underline" href="tel:+917057573196">+91 7057573196</a>
                       </div>
                       <div className="flex items-center space-x-3">
                         <MapPin className="h-5 w-5 text-primary" />
@@ -363,7 +363,7 @@ const CV = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Message Sent!</AlertDialogTitle>
             <AlertDialogDescription>
-              Congrats! Your message has been sent successfully. Our team is now on it like a ninja! They'll reach out to you soon. Until then, put your feet up, relax, and maybe grab a snack – you’ve earned it!
+              Thanks for reaching out. I’ll reply to the email address you provided.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -1,16 +1,7 @@
 import { PageTransition } from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github } from "lucide-react"; // Ignoring errors for this import as requested
-import React from "react"; // Import React for useRef
-import Autoplay from "embla-carousel-autoplay";
 import { Link } from "react-router-dom";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"; // Assuming this path is correct based on project structure
 
 const ProjectCard = ({
   id,
@@ -89,10 +80,6 @@ const ProjectCard = ({
 };
 
 const Projects = () => {
-  const plugin = React.useRef(
-    Autoplay({ delay: 1500, stopOnInteraction: true })
-  );
-
   const projects = [
     {
       id: "e-commerce-seo",
@@ -173,34 +160,15 @@ const Projects = () => {
       <div className="container max-w-6xl mx-auto px-6 py-24 md:py-32">
         <div className="space-y-12">
           <div className="space-y-4">
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">My Projects</h1>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">SEO projects and case studies</h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              A showcase of my SEO work with companies across various industries.
+              Explore nine projects in technical SEO, digital PR and organic growth. Each report summarizes the figures in its case study.
             </p>
           </div>
 
-          <Carousel
-            plugins={[plugin.current]}
-            className="w-full"
-            onMouseEnter={plugin.current.stop}
-            onMouseLeave={plugin.current.reset}
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-          >
-            <CarouselContent className="-ml-4">
-              {projects.map((project, index) => (
-                <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1 h-full"> {/* Added h-full */}
-                    <ProjectCard {...project} />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
-            <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
-          </Carousel>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map(project => <ProjectCard key={project.id} {...project} />)}
+          </div>
         </div>
       </div>
     </PageTransition>

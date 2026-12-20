@@ -1,10 +1,10 @@
-# This file tells Netlify how to handle routing for single page applications
 [build]
   publish = "dist"
   command = "npm run build"
 
-# The following redirect is necessary for SPAs using client-side routing
+# Only the former public hostname redirects. Netlify branch previews stay independent.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "https://sudipkumr.netlify.app/*"
+  to = "https://sudipkumr.pages.dev/:splat"
+  status = 301
+  force = true
