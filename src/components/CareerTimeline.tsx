@@ -16,9 +16,10 @@ const roles = [
   {
     "title": "SEO Head",
     "dates": "Jul 2022 – Oct 2023",
-    "organization": "Gyalabs.com, Hong Kong",
+    "organization": "Gya Labs, Hong Kong",
     "facts": [
-      "Integrated CRM and marketing platforms to unify customer profiles.",
+      "Built SEO automation and marketing tools with the team. Grew monthly organic traffic from 3,000 to 80,000 visits in six months.",
+      "Connected CRM and marketing platforms to segment customers and built Tableau dashboards to track search performance and engagement.",
       "Conducted comprehensive technical SEO audits for essential oil websites.",
       "Collaborated with cross-functional teams to integrate SEO best practices."
     ]
@@ -29,7 +30,7 @@ const roles = [
     "organization": "Aphex Media, Malta",
     "facts": [
       "Analyzed customer journeys and optimized funnels, reducing abandonment by 25%.",
-      "Managed search and rank tracking across multiple industries, including mental health and gaming.",
+      "Led SEO for online casinos, adult entertainment, SaaS and mental health websites. Analyzed international competitors and automated customer follow-ups.",
       "Optimized website content and meta tags, resulting in a 25% increase in organic traffic.",
       "Implemented technical SEO improvements, resulting in a 15% increase in website performance."
     ]
@@ -46,7 +47,7 @@ const roles = [
   },
   {
     "title": "Senior SEO Manager",
-    "dates": "2017",
+    "dates": "Jan 2017 – Dec 2017",
     "organization": "Pearl Like Technology, India",
     "facts": [
       "Implemented on-page and off-page SEO strategies, resulting in a 25% increase in organic search traffic.",
@@ -59,7 +60,7 @@ const roles = [
   },
   {
     "title": "Junior SEO Manager",
-    "dates": "2015 – 2016",
+    "dates": "Dec 2015 – Dec 2016",
     "organization": "Pearl Like Technology, Indore, Madhya Pradesh, India",
     "facts": [
       "Specialized in outreach services, healthcare, e-commerce, and backlink building.",
