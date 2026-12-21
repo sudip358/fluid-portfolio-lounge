@@ -45,7 +45,7 @@ try {
   if(path.endsWith('programmatic-seo'))assert.match(body,/Brackets mark variable parts/);
  }
  assert.equal(titles.size,11);assert.equal(descriptions.size,11);assert.equal(fresh,21);
- await p.locator('.hire-button').click();await p.waitForURL(base+'/#contact');await p.waitForSelector('#profile-jsonld',{state:'attached'});
+ assert.equal(await p.locator('.hire-button').getAttribute('href'),'/meet');await p.getByRole('button',{name:'Toggle Menu'}).click();await p.locator('header nav:visible a[href$="#contact"]').click();await p.waitForURL(base+'/#contact');await p.waitForSelector('#profile-jsonld',{state:'attached'});
  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://sudipkumar.com/');
  assert.deepEqual(errors,[]);console.log({uniqueTitles:titles.size,uniqueDescriptions:descriptions.size,rows,fresh,errors});
 }finally{await browser.close()}

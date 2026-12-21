@@ -20,6 +20,7 @@ export function CustomNavbar() {
     { href: '#products', label: 'Products' },
     { href: '#projects', label: 'Case studies' },
     { href: '#experience', label: 'Experience' },
+    { href: '#contact', label: 'Hire me' },
   ];
   
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -29,7 +30,7 @@ export function CustomNavbar() {
       <div className="container px-3 md:px-7 flex h-16 items-center justify-between">
         <div className="flex gap-6 md:gap-10">
           <Link to="/" className="flex items-center space-x-2 font-bold">
-            <span>Sudip Kumar</span>
+            <span className="text-sm sm:text-base">Sudip Kumar</span>
           </Link>
           
           <nav className="hidden xl:flex gap-5 items-center">
@@ -46,8 +47,8 @@ export function CustomNavbar() {
           </nav>
         </div>
         
-        <div className="flex items-center gap-2">
-          <HashLink className="hire-button" to="/#contact" onClick={()=>setIsMenuOpen(false)}>Hire me</HashLink>
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <a className="hire-button" href="/meet" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>Book a Call</a>
           <ThemeToggle />
           <Button
             variant="ghost"
