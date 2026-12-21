@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Download, Mail, Phone, MapPin, Linkedin, Send, ArrowRight, ExternalLink, Github } from "lucide-react"; // Ignoring errors for this import as requested
+import { CalendarDays, Download, Mail, Phone, MapPin, Linkedin, Send, ArrowRight, ExternalLink, Github } from "lucide-react"; // Ignoring errors for this import as requested
 import React, { useState, useRef } from "react"; // Import useState and useRef
 
 import {
@@ -291,12 +291,13 @@ const CV = () => {
             <div className="text-center mb-10">
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Let’s talk about your team</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Hiring for growth marketing or AI automation? Send the role, the challenge and a couple of times that work for an interview.
+                Hiring for growth marketing or AI automation? Book a 60-minute call or email me about the role and the challenge you want to solve.
               </p>
             </div>
 
             <div className="hire-links">
-              <a href="mailto:sudipkumar211@gmail.com?subject=Interview%20invitation"><Mail size={17}/>Invite me to interview</a>
+              <a href="/meet" target="_blank" rel="noopener noreferrer"><CalendarDays size={17}/>Book an Interview</a>
+              <a href="mailto:sudipkumar211@gmail.com?subject=Interview%20invitation"><Mail size={17}/>Email me</a>
               <a href="/Sudip-Kumar-Resume.pdf" download><Download size={17}/>Download CV</a>
               <a href="https://github.com/sudip358"><Github size={17}/>GitHub</a>
             </div>

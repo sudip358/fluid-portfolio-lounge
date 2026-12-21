@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowRight, Bot, Mail, Send, Workflow, MousePointerClick, Search, ChartColumn, Code2, Download } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Bot, CalendarDays, Mail, Send, Workflow, MousePointerClick, Search, ChartColumn, Code2, Download } from 'lucide-react';
 import { AutomationLab } from './AutomationLab';
 import { StackMap } from './StackMap';
 import './growth.css';
@@ -37,7 +37,7 @@ export function Growth(){
       <h1>I lead growth teams.<br/><em>I build the workflows.</em></h1>
       <p className="g-intro">I’ve spent 12+ years in marketing, from search and outreach to customer retention. I build AI agents, email campaigns and conversion tests to help teams turn more leads into customers.</p>
       <p className="mobile-proof">Automated email campaigns increased conversion rates by <strong>20%</strong> in my current role.</p>
-      <div className="g-actions"><a href="#contact">Discuss a role <ArrowRight size={17}/></a><a download href="/Sudip-Kumar-Resume.pdf"><Download size={16}/> Download CV</a></div>
+      <div className="g-actions"><a href="/meet" target="_blank" rel="noopener noreferrer"><CalendarDays size={17}/> Schedule a Meeting</a><a href="#contact">Discuss a role <ArrowRight size={17}/></a><a download href="/Sudip-Kumar-Resume.pdf"><Download size={16}/> Download CV</a></div>
       <a href="#plan" className="text-link">My first 90 days on your team <ArrowUpRight size={16}/></a>
     </div>
     <AutomationLab/>
