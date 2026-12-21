@@ -6,11 +6,10 @@ const roles = [
     "dates": "Oct 2023 – Present",
     "organization": "Confidential, United States",
     "facts": [
-      "Implemented CRM strategies that improved customer retention by 30% and customer lifetime value by 25%.",
-      "Designed automated email campaigns that increased conversion rates by 20%.",
-      "Led a cross-functional SEO team, managing writers, developers, and SEO specialists.",
-      "Managed SEO automation & reporting, leveraging tools like Google Analytics, Ahrefs, SEMrush.",
-      "Executed PR link-building campaigns, securing high-authority backlinks from top-tier publications."
+      "I lead a team of writers, developers and SEO specialists. Together we grow organic traffic, run digital PR campaigns and automate reporting.",
+      "I use HubSpot and Zoho to group leads by audience and tailor follow-up emails. Our automated campaigns increased email conversion rates by 20%.",
+      "Our CRM work improved customer retention by 30% and increased customer lifetime value by 25%.",
+      "I use Google Analytics, Ahrefs and Semrush to track search performance and Tableau to report on customer engagement."
     ]
   },
   {
@@ -84,7 +83,7 @@ const roles = [
 export function CareerTimeline() {
   return <section id="experience" className="growth">
     <div className="g-wrap g-band">
-      <div className="g-label">Career timeline</div><h2>From search to team leadership</h2>
+      <div className="g-label">Career timeline</div><h2>From SEO to growth marketing and automation</h2>
       <div className="career">
         {roles.map(({title, dates, organization, facts}, i) =>
           <details key={dates} open={i===0}>
