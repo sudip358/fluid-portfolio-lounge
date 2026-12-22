@@ -1,15 +1,23 @@
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { motion } from "framer-motion";
 
 type PageTransitionProps = {
   children: ReactNode;
 };
 
+// The first page is already on screen as prerendered HTML, so only later pages fade in.
+// This also keeps the prerendered HTML visible when JavaScript never runs.
+let firstPageShown = false;
+
 export function PageTransition({ children }: PageTransitionProps) {
+  useEffect(() => {
+    firstPageShown = true;
+  }, []);
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={firstPageShown ? { opacity: 0, y: 10 } : false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ 

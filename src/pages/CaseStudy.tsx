@@ -997,7 +997,7 @@ const CaseStudy = () => {
                       </div>
                       <div className="flex items-center space-x-3">
                         <Phone className="h-5 w-5 text-primary" />
-                        <a className="hover:underline" href="tel:+917****3196">+91 7057573196</a>
+                        <a className="hover:underline" href="tel:+917057573196">+91 7057573196</a>
                       </div>
                       <div className="flex items-center space-x-3">
                         <MapPin className="h-5 w-5 text-primary" />
