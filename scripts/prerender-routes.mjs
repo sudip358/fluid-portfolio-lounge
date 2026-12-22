@@ -1,13 +1,16 @@
 // After `vite build`, writes one HTML file per route (dist/projects.html, dist/case-study/<id>.html)
-// with that route's own title, description, canonical and social tags, so crawlers and link previews
-// that don't run JavaScript see the right page. React still renders the full page on load.
+// with that route's own title, description, canonical and social tags and its full page content, so crawlers
+// and link previews that don't run JavaScript see the whole page. React still renders the page on load.
+// The content comes from the app itself, through the server build of src/entry-server.tsx in dist-ssr.
 // Keep the titles and descriptions in step with src/components/SeoHead.tsx.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const SITE_URL = "https://sudipkumar.com";
 const dist = process.argv[2] || "dist";
 const caseStudySource = process.argv[3] || "src/pages/CaseStudy.tsx";
+const { renderRoute } = await import(pathToFileURL(resolve("dist-ssr/entry-server.js")).href);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -31,7 +34,17 @@ function setTag(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html.replace("</head>", `    ${replacement}\n  </head>`);
 }
 
-function render(base, { path, title, description, h1, body }) {
+// Puts the route's rendered page inside the empty root element.
+function fillRoot(html, path) {
+  const empty = '<div id="root"></div>';
+  if (html.split(empty).length !== 2) throw new Error("Expected one empty root element in index.html");
+  const content = renderRoute(path);
+  if (!content.includes("<h1")) throw new Error(`No page content rendered for ${path}`);
+  // A function keeps "$" in the page content from being read as a replacement pattern.
+  return html.replace(empty, () => `<div id="root">${content}</div>`);
+}
+
+function render(base, { path, title, description }) {
   const url = `${SITE_URL}${path}`;
   let html = base;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -46,15 +59,7 @@ function render(base, { path, title, description, h1, body }) {
   html = html.replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="website" />`);
   html = html.replace(/\s*<meta property="profile:[^"]+"[^>]*>/g, "");
   html = html.replace(/\s*<script id="profile-jsonld"[\s\S]*?<\/script>/, "");
-  // Swap the home page's plain HTML copy for this route's own heading and links.
-  const main = `<main style="max-width:720px;margin:0 auto;padding:96px 24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6">
-        <h1>${esc(h1)}</h1>
-        <p>${esc(description)}</p>
-        ${body}
-        <p><a href="/">Sudip Kumar, growth marketing and AI automation</a> · <a href="/projects">All projects</a></p>
-      </main>`;
-  html = html.replace(/<main style=[\s\S]*?<\/main>/, main);
-  return html;
+  return fillRoot(html, path);
 }
 
 const raw = readFileSync(join(dist, "index.html"), "utf8");
@@ -63,22 +68,19 @@ const imageHost = process.env.PORTFOLIO_PREVIEW_ORIGIN || SITE_URL;
 if (imageHost !== SITE_URL && !/^https:\/\/[a-z0-9-]+\.sudipkumr\.pages\.dev$/.test(imageHost)) throw new Error("Unexpected preview hostname");
 const base = raw.replace(/<script id="profile-jsonld"[\s\S]*?<\/script>/, `<script id="profile-jsonld" type="application/ld+json">${JSON.stringify(profile)}</script>`)
   .replaceAll(`${SITE_URL}/og-image.png`, `${imageHost}/og-image.png`);
-writeFileSync(join(dist, "index.html"),base);
+writeFileSync(join(dist, "index.html"), fillRoot(base, "/"));
 const studies = readStudies();
 if (studies.length === 0) {
   console.error("prerender-routes: no case studies found in " + caseStudySource);
   process.exit(1);
 }
 
-const list = `<ul>\n${studies.map((s) => `          <li><a href="/case-study/${s.id}">${esc(s.title)}</a></li>`).join("\n")}\n        </ul>`;
 writeFileSync(
   join(dist, "projects.html"),
   render(base, {
     path: "/projects",
     title: "SEO Projects and Case Studies | Sudip Kumar",
     description: "SEO projects by Sudip Kumar across e-commerce, Shopify, programmatic SEO, B2B and link building.",
-    h1: "SEO projects and case studies",
-    body: list,
   })
 );
 
@@ -90,8 +92,6 @@ for (const s of studies) {
       path: `/case-study/${s.id}`,
       title: `${s.title} Case Study | Sudip Kumar`,
       description: `${s.title} case study (${s.industry}, ${s.duration}) by Sudip Kumar.`,
-      h1: s.title,
-      body: "",
     })
   );
 }
